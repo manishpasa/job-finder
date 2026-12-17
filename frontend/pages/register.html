@@ -1,0 +1,1443 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup | Nepal Job Recommender</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: white;
+        }
+
+        .signup-container {
+            width: 90%;
+            max-width: 1100px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 70px;
+            padding: 40px;
+        }
+
+        .illustration {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .illustration img {
+            width: 100%;
+            max-width: 430px;
+        }
+
+        .signup-form {
+            width: 100%;
+            max-width: 430px;
+        }
+
+        .signup-form h2 {
+            color: #444;
+            font-size: 22px;
+            margin-bottom: 22px;
+        }
+
+        .role-selection {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 28px;
+        }
+
+        .role-selection label {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: #555;
+            cursor: pointer;
+        }
+
+        .role-selection input {
+            accent-color: #29479b;
+            width: 19px;
+            height: 19px;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 13px 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            background: #f9f9f9;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .input-group input:focus {
+            border-color: #29479b;
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-right: 48px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .next-btn {
+            width: 100%;
+            padding: 13px;
+            background: #29479b;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .next-btn:hover {
+            background: #203a80;
+        }
+
+        .next-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        #message {
+            margin-top: 14px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .social-section {
+            text-align: center;
+            margin-top: 23px;
+        }
+
+        .social-section p {
+            font-size: 13px;
+            margin-bottom: 13px;
+            color: #555;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 17px;
+            font-size: 25px;
+        }
+
+        .signup-footer {
+            text-align: center;
+            margin-top: 27px;
+            color: #555;
+        }
+
+        .signup-footer a {
+            color: #405cbd;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .signup-container {
+                grid-template-columns: 1fr;
+                gap: 25px;
+                padding: 25px;
+            }
+
+            .illustration img {
+                max-width: 230px;
+            }
+
+            .signup-form {
+                margin: auto;
+            }
+        }
+        /* Registration screen navigation */
+.registration-screen {
+    display: none;
+}
+
+.registration-screen.active {
+    display: block;
+}
+
+/* Subsequent registration screens */
+.details-screen {
+    width: 100%;
+    max-width: 950px;
+}
+
+.details-screen h2 {
+    color: #405c9f;
+    margin-bottom: 22px;
+}
+
+.details-card {
+    border: 1px solid #ccc;
+    border-radius: 9px;
+    padding: 22px;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px 22px;
+}
+
+.details-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.details-group.full {
+    grid-column: 1 / -1;
+}
+
+.details-group label {
+    color: #555;
+    font-weight: 600;
+}
+
+.details-group input,
+.details-group textarea,
+.details-group select {
+    width: 100%;
+    padding: 13px 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #f9f9f9;
+    font-size: 15px;
+}
+
+.details-group textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.screen-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.screen-buttons button {
+    min-width: 110px;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 9px;
+    background: #29479b;
+    color: white;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.screen-buttons .back-btn {
+    background: #777;
+}
+
+@media (max-width: 768px) {
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .details-group.full {
+        grid-column: auto;
+    }
+}
+.signup-container.details-mode {
+    display: block;
+    max-width: 1100px;
+}
+
+.signup-container.details-mode .illustration {
+    display: none;
+}
+
+.signup-container.details-mode .signup-form {
+    max-width: 100%;
+    margin: auto;
+}
+
+.details-screen > h2 {
+    text-align: center;
+    color: #405c9f;
+    margin-bottom: 25px;
+}
+
+.details-card {
+    width: 100%;
+}
+/* ===== Job Seeker Registration Progress ===== */
+
+.registration-progress {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto 32px;
+    text-align: center;
+}
+
+.registration-progress h2 {
+    color: #405c9f;
+    font-size: 22px;
+    margin-bottom: 28px;
+}
+
+.progress-steps {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+}
+
+.progress-steps::before {
+    content: "";
+    position: absolute;
+    top: 20px;
+    left: 12%;
+    right: 12%;
+    height: 2px;
+    background: #c8c8c8;
+    z-index: 0;
+}
+
+.progress-step {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    width: 25%;
+}
+
+.progress-circle {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #aaa;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.progress-step.active .progress-circle {
+    background: #29479b;
+}
+
+.progress-step span:last-child {
+    font-size: 12px;
+    color: #888;
+    white-space: nowrap;
+}
+
+.progress-step.active span:last-child {
+    color: #29479b;
+}
+
+/* ===== Personal Information Form ===== */
+
+.personal-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 17px 22px;
+}
+
+.personal-grid .details-group {
+    grid-column: span 2;
+}
+
+.personal-grid .details-group.half {
+    grid-column: span 3;
+}
+
+.personal-grid .details-group label {
+    font-size: 15px;
+}
+
+.required {
+    color: #d9534f;
+}
+
+.personal-grid input,
+.personal-grid select {
+    height: 41px;
+}
+
+.personal-next {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 32px;
+}
+
+.personal-next button {
+    min-width: 100px;
+    padding: 10px 24px;
+    border: none;
+    border-radius: 10px;
+    background: #29479b;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.personal-next button:hover {
+    background: #203a80;
+}
+
+@media (max-width: 768px) {
+    .personal-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .personal-grid .details-group,
+    .personal-grid .details-group.half {
+        grid-column: span 2;
+    }
+
+    .registration-progress {
+        max-width: 100%;
+    }
+
+    .progress-step span:last-child {
+        font-size: 10px;
+    }
+}
+
+/* ===== Job Seeker Registration Screens ===== */
+
+.seeker-screen {
+    width: 100%;
+    max-width: 1050px;
+    margin: auto;
+}
+
+.registration-progress {
+    max-width: 650px;
+    width: 100%;
+    margin: 0 auto 35px;
+    text-align: center;
+}
+
+.registration-progress h2 {
+    color: #405c9f;
+    font-size: 22px;
+    margin-bottom: 28px;
+}
+
+.progress-steps {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+}
+
+.progress-steps::before {
+    content: "";
+    position: absolute;
+    top: 20px;
+    left: 12%;
+    right: 12%;
+    height: 2px;
+    background: #c8c8c8;
+    z-index: 0;
+}
+
+.progress-step {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    width: 25%;
+}
+
+.progress-circle {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #aaa;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.progress-step.active .progress-circle,
+.progress-step.completed .progress-circle {
+    background: #29479b;
+}
+
+.progress-step span:last-child {
+    font-size: 12px;
+    color: #888;
+    white-space: nowrap;
+}
+
+.progress-step.active span:last-child,
+.progress-step.completed span:last-child {
+    color: #29479b;
+}
+
+.seeker-card {
+    width: 100%;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 28px;
+}
+
+.seeker-card > h2 {
+    color: #405c9f;
+    font-size: 21px;
+    margin-bottom: 25px;
+}
+
+.seeker-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 20px 22px;
+}
+
+.seeker-group {
+    grid-column: span 2;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.seeker-group.half {
+    grid-column: span 3;
+}
+
+.seeker-group.full {
+    grid-column: 1 / -1;
+}
+
+.seeker-group label {
+    color: #555;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.required {
+    color: #d9534f;
+}
+
+.seeker-group input,
+.seeker-group select,
+.seeker-group textarea {
+    width: 100%;
+    min-height: 43px;
+    padding: 11px 12px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    background: #f9f9f9;
+    font-size: 14px;
+    outline: none;
+}
+
+.seeker-group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.seeker-group input:focus,
+.seeker-group select:focus,
+.seeker-group textarea:focus {
+    border-color: #29479b;
+}
+
+.seeker-buttons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.seeker-buttons button,
+.seeker-add-btn {
+    min-width: 110px;
+    padding: 12px 23px;
+    border: none;
+    border-radius: 8px;
+    background: #29479b;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.seeker-buttons .back-btn {
+    background: #777;
+}
+
+.seeker-buttons button:hover,
+.seeker-add-btn:hover {
+    opacity: 0.9;
+}
+
+/* Saved education and experience records */
+
+.saved-records {
+    margin-bottom: 28px;
+}
+
+.saved-records h3 {
+    color: #444;
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+.record-empty {
+    padding: 18px;
+    text-align: center;
+    color: #888;
+    background: #f8f8f8;
+    border: 1px dashed #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.record-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 17px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.record-details {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.record-details strong {
+    color: #444;
+    font-size: 15px;
+}
+
+.record-details span {
+    color: #777;
+    font-size: 13px;
+}
+
+.record-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.record-actions button {
+    padding: 7px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.edit-record {
+    background: #e8efff;
+    color: #29479b;
+}
+
+.delete-record {
+    background: #ffe8e8;
+    color: #c0392b;
+}
+
+.form-heading {
+    color: #444;
+    font-size: 17px;
+    margin-bottom: 18px;
+}
+
+.seeker-add-btn {
+    margin-top: 22px;
+}
+
+.current-work-label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #555;
+    font-size: 14px;
+}
+
+.current-work-label input {
+    width: 17px;
+    height: 17px;
+    accent-color: #29479b;
+}
+
+@media (max-width: 768px) {
+    .seeker-card {
+        padding: 18px;
+    }
+
+    .seeker-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .seeker-group,
+    .seeker-group.half {
+        grid-column: span 2;
+    }
+
+    .progress-step span:last-child {
+        font-size: 10px;
+    }
+
+    .record-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+    <div class="signup-container">
+
+        <!-- Left illustration -->
+        <div class="illustration">
+            <img
+                src="../image/login_illustration.svg"
+                alt="Job seeker illustration"
+                onerror="this.style.display='none'"
+            >
+        </div>
+
+        <!-- Right signup form -->
+        <div class="signup-form">
+            <section id="accountScreen" class="registration-screen active">
+            <h2>Create your account and Get started!</h2>
+            <form id="signupForm">
+
+                <!-- User Role -->
+                <div class="role-selection">
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="role"
+                            value="JOB_PROVIDER"
+                            required
+                        >
+                        Job Provider
+                    </label>
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="role"
+                            value="JOB_SEEKER"
+                            checked
+                        >
+                        Job Seeker
+                    </label>
+
+                </div>
+
+                <!-- Email -->
+                <div class="input-group">
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="E-mail"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <!-- Username -->
+                <div class="input-group">
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Username"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <!-- Password -->
+                <div class="input-group password-wrapper">
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Password"
+                        autocomplete="new-password"
+                        minlength="1"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        data-target="password"
+                        aria-label="Show password"
+                    >👁</button>
+                </div>
+
+                <!-- Confirm Password -->
+                <div class="input-group password-wrapper">
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Confirm Password"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        data-target="confirmPassword"
+                        aria-label="Show confirm password"
+                    >👁</button>
+                </div>
+
+                <button
+                    type="submit"
+                    class="next-btn"
+                    id="nextButton"
+                >
+                    Next
+                </button>
+
+                <p id="message" role="status"></p>
+                
+            </form>
+            </section>
+            <section id="companyScreen" class="registration-screen details-screen">
+
+    <h2>Sign up</h2>
+
+    <div class="details-card">
+
+        <h2>Company Info</h2>
+
+        <div class="details-grid">
+
+            <div class="details-group">
+                <label for="companyName">Company name</label>
+                <input type="text" id="companyName"
+                       placeholder="Input field">
+            </div>
+
+            <div class="details-group">
+                <label for="companyEmail">E-mail Address</label>
+                <input type="email" id="companyEmail"
+                       placeholder="Input field">
+            </div>
+
+            <div class="details-group">
+                <label for="companyPhone">Mobile no.</label>
+                <input type="tel" id="companyPhone"
+                       placeholder="Input field">
+            </div>
+
+            <div class="details-group">
+                <label for="companyAddress">Address</label>
+                <input type="text" id="companyAddress"
+                       placeholder="Input field">
+            </div>
+
+            <div class="details-group full">
+                <label for="companyWebsite">Company Website/URL</label>
+                <input type="url" id="companyWebsite"
+                       placeholder="https://example.com">
+            </div>
+
+            <div class="details-group full">
+                <label for="companySocial">Social Media link (optional)</label>
+                <input type="url" id="companySocial"
+                       placeholder="https://linkedin.com/company/...">
+            </div>
+
+            <div class="details-group full">
+                <label for="companyDescription">Company Description (optional)</label>
+                <textarea id="companyDescription"></textarea>
+            </div>
+
+        </div>
+
+        <div class="screen-buttons">
+            <button type="button" class="back-btn"
+                    onclick="goToScreen('accountScreen')">
+                Back
+            </button>
+
+            <button type="button" onclick="saveCompanyAndContinue()">
+                Next
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+   
+<!-- ==========================================
+     STEP 1: PERSONAL INFORMATION
+========================================== -->
+
+<section id="personalScreen" class="registration-screen details-screen seeker-screen">
+
+    <div class="registration-progress">
+        <h2>Sign up</h2>
+
+        <div class="progress-steps">
+            <div class="progress-step active">
+                <span class="progress-circle">1</span>
+                <span>Personal info</span>
+            </div>
+
+            <div class="progress-step">
+                <span class="progress-circle">2</span>
+                <span>Education</span>
+            </div>
+
+            <div class="progress-step">
+                <span class="progress-circle">3</span>
+                <span>Experience</span>
+            </div>
+
+            <div class="progress-step">
+                <span class="progress-circle">4</span>
+                <span>Additional info</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="seeker-card">
+
+        <h2>Personal Info</h2>
+
+        <div class="seeker-grid">
+
+            <div class="seeker-group">
+                <label for="firstName">First Name <span class="required">*</span></label>
+                <input type="text" id="firstName" placeholder="Input field">
+            </div>
+
+            <div class="seeker-group">
+                <label for="middleName">Middle Name</label>
+                <input type="text" id="middleName" placeholder="Input field">
+            </div>
+
+            <div class="seeker-group">
+                <label for="lastName">Last Name <span class="required">*</span></label>
+                <input type="text" id="lastName" placeholder="Input field">
+            </div>
+
+            <div class="seeker-group">
+                <label for="district">Current District <span class="required">*</span></label>
+                <select id="district">
+                    <option value="">Select District</option>
+                    <option>Kathmandu</option>
+                    <option>Lalitpur</option>
+                    <option>Bhaktapur</option>
+                    <option>Kaski</option>
+                    <option>Chitwan</option>
+                    <option>Morang</option>
+                    <option>Jhapa</option>
+                    <option>Rupandehi</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="seeker-group">
+                <label for="municipality">Current Municipality <span class="required">*</span></label>
+                <select id="municipality">
+                    <option value="">Select Municipality</option>
+                    <optgroup label="Kathmandu District">
+                        <option>Kathmandu Metropolitan City</option>
+                        <option>Bhaktapur Municipality</option>
+                        <option>Lalitpur Metropolitan City</option>
+                    </optgroup>
+                </select>
+            </div>
+
+            <div class="seeker-group">
+                <label for="cityTole">City / Tole <span class="required">*</span></label>
+                <select id="cityTole">
+    <option value="">Select City / Tole</option>
+    <optgroup label="Kathmandu Metropolitan City">
+        <option>Thamel</option>
+        <option>New Road</option>
+        <option>Putalisadak</option>
+    </optgroup>
+</select>
+            </div>
+
+            <div class="seeker-group half">
+                <label for="dateOfBirth">Date of Birth <span class="required">*</span></label>
+                <input type="date" id="dateOfBirth">
+            </div>
+
+            <div class="seeker-group half">
+                <label for="gender">Gender <span class="required">*</span></label>
+                <select id="gender">
+                    <option value="">Select Gender</option>
+                    <option value="MALE">Male</option>
+                    <option value="FEMALE">Female</option>
+                    <option value="OTHER">Other</option>
+                </select>
+            </div>
+
+            <div class="seeker-group half">
+                <label for="seekerPhone">Mobile Number <span class="required">*</span></label>
+                <input type="tel" id="seekerPhone" placeholder="Input field">
+            </div>
+
+            <div class="seeker-group half">
+                <label for="maritalStatus">Marital Status</label>
+                <select id="maritalStatus">
+                    <option value="">Select Status</option>
+                    <option value="SINGLE">Single</option>
+                    <option value="MARRIED">Married</option>
+                    <option value="DIVORCED">Divorced</option>
+                    <option value="WIDOWED">Widowed</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="seeker-buttons">
+            <button type="button" class="back-btn"
+                    onclick="goToScreen('accountScreen')">Back</button>
+
+            <button type="button"
+        onclick="savePersonalAndContinue()">Next</button>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ==========================================
+     STEP 2: EDUCATION
+========================================== -->
+
+<section id="educationScreen" class="registration-screen details-screen seeker-screen">
+
+    <div class="registration-progress">
+        <h2>Sign up</h2>
+
+        <div class="progress-steps">
+            <div class="progress-step completed">
+                <span class="progress-circle">1</span>
+                <span>Personal info</span>
+            </div>
+
+            <div class="progress-step active">
+                <span class="progress-circle">2</span>
+                <span>Education</span>
+            </div>
+
+            <div class="progress-step">
+                <span class="progress-circle">3</span>
+                <span>Experience</span>
+            </div>
+
+            <div class="progress-step">
+                <span class="progress-circle">4</span>
+                <span>Additional info</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="seeker-card">
+
+        <h2>Educational Background</h2>
+
+        <!-- Saved education records will appear here -->
+        <div class="saved-records">
+
+            <h3>Added Education</h3>
+
+            <div id="educationList">
+
+                <div class="record-empty">
+                    No education records added yet.
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Education entry form -->
+        <h3 class="form-heading">Add Education</h3>
+
+        <div class="seeker-grid">
+
+            <div class="seeker-group">
+                <label for="degree">Degree / Level <span class="required">*</span></label>
+                <select id="degree">
+                    <option value="">Select Degree</option>
+                    <option value="SEE">SEE / SLC</option>
+                    <option value="PLUS_TWO">Plus Two</option>
+                    <option value="DIPLOMA">Diploma</option>
+                    <option value="BACHELOR">Bachelor's</option>
+                    <option value="MASTER">Master's</option>
+                    <option value="PHD">PhD</option>
+                    <option value="OTHER">Other</option>
+                </select>
+            </div>
+
+            <div class="seeker-group">
+                <label for="institution">Institution <span class="required">*</span></label>
+                <input type="text" id="institution" placeholder="College / University name">
+            </div>
+
+            <div class="seeker-group">
+                <label for="fieldOfStudy">Field of Study <span class="required">*</span></label>
+                <input type="text" id="fieldOfStudy" placeholder="e.g. Computer Science">
+            </div>
+
+            <div class="seeker-group half">
+                <label for="startYear">Start Year <span class="required">*</span></label>
+                <input type="number" id="startYear" placeholder="YYYY" min="1950" max="2100">
+            </div>
+
+            <div class="seeker-group half">
+                <label for="endYear">End Year</label>
+                <input type="number" id="endYear" placeholder="YYYY" min="1950" max="2100">
+            </div>
+
+            <div class="seeker-group full">
+                <label for="grade">Grade / GPA / Percentage</label>
+                <input type="text" id="grade" placeholder="e.g. 3.5 GPA or 75%">
+            </div>
+
+        </div>
+
+        <button type="button" class="seeker-add-btn" id="addEducationButton">
+            + Add Education
+        </button>
+
+        <div class="seeker-buttons">
+
+            <button type="button" class="back-btn"
+                    onclick="goToScreen('personalScreen')">Back</button>
+
+            <button type="button"
+                    onclick="goToScreen('experienceScreen')">Next</button>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ==========================================
+     STEP 3: WORK EXPERIENCE
+========================================== -->
+
+<section id="experienceScreen" class="registration-screen details-screen seeker-screen">
+
+    <div class="registration-progress">
+        <h2>Sign up</h2>
+
+        <div class="progress-steps">
+            <div class="progress-step completed">
+                <span class="progress-circle">1</span>
+                <span>Personal info</span>
+            </div>
+
+            <div class="progress-step completed">
+                <span class="progress-circle">2</span>
+                <span>Education</span>
+            </div>
+
+            <div class="progress-step active">
+                <span class="progress-circle">3</span>
+                <span>Experience</span>
+            </div>
+
+            <div class="progress-step">
+                <span class="progress-circle">4</span>
+                <span>Additional info</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="seeker-card">
+
+        <h2>Working Experience</h2>
+
+        <!-- Fresher option -->
+        <div class="saved-records">
+            <label class="current-work-label">
+                <input type="checkbox" id="isFresher"
+                       onchange="toggleFresherMode()">
+                I am a fresher. I don't have any previous work experience.
+            </label>
+        </div>
+
+        <!-- Experience section -->
+        <div id="experienceFormArea">
+
+            <!-- Saved experience records -->
+            <div class="saved-records">
+
+                <h3>Added Work Experience</h3>
+
+                <div id="experienceList">
+                    <div class="record-empty">
+                        No work experience added yet.
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Experience entry form -->
+            <h3 class="form-heading">Add Work Experience</h3>
+
+            <div class="seeker-grid">
+
+                <div class="seeker-group">
+                    <label for="jobTitle">Job Title <span class="required">*</span></label>
+                    <input type="text" id="jobTitle" placeholder="e.g. Software Developer">
+                </div>
+
+                <div class="seeker-group">
+                    <label for="companyWorked">Company Name <span class="required">*</span></label>
+                    <input type="text" id="companyWorked" placeholder="Company name">
+                </div>
+
+                <div class="seeker-group">
+                    <label for="employmentType">Employment Type</label>
+                    <select id="employmentType">
+                        <option value="">Select Type</option>
+                        <option value="FULL_TIME">Full-time</option>
+                        <option value="PART_TIME">Part-time</option>
+                        <option value="INTERNSHIP">Internship</option>
+                        <option value="CONTRACT">Contract</option>
+                        <option value="FREELANCE">Freelance</option>
+                    </select>
+                </div>
+
+                <div class="seeker-group half">
+                    <label for="workStart">Start Date <span class="required">*</span></label>
+                    <input type="date" id="workStart">
+                </div>
+
+                <div class="seeker-group half">
+                    <label for="workEnd">End Date</label>
+                    <input type="date" id="workEnd">
+                </div>
+
+                <div class="seeker-group full">
+                    <label class="current-work-label">
+                        <input type="checkbox" id="currentlyWorking">
+                        I currently work here
+                    </label>
+                </div>
+
+                <div class="seeker-group full">
+                    <label for="workDescription">Job Description</label>
+                    <textarea id="workDescription"
+                              placeholder="Describe your responsibilities and achievements..."></textarea>
+                </div>
+
+            </div>
+
+            <button type="button" class="seeker-add-btn" id="addExperienceButton">
+                + Add Work Experience
+            </button>
+
+        </div>
+
+        <div class="seeker-buttons">
+
+            <button type="button" class="back-btn"
+                    onclick="goToScreen('educationScreen')">Back</button>
+
+            <button type="button"
+                    onclick="goToScreen('skillsScreen')">Next</button>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- STEP 5: SKILLS AND CERTIFICATIONS -->
+<section id="skillsScreen" class="registration-screen details-screen seeker-screen">
+
+    <div class="registration-progress">
+        <h2>Complete Your Profile</h2>
+        <div class="progress-steps">
+            <div class="progress-step completed">
+                <div class="progress-circle">1</div>
+                <span>Personal</span>
+            </div>
+            <div class="progress-step completed">
+                <div class="progress-circle">2</div>
+                <span>Education</span>
+            </div>
+            <div class="progress-step completed">
+                <div class="progress-circle">3</div>
+                <span>Experience</span>
+            </div>
+            <div class="progress-step active">
+                <div class="progress-circle">4</div>
+                <span>Skills</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="seeker-card">
+        <h2>Skills & Certifications</h2>
+
+        <div class="saved-records">
+            <h3>Your Skills</h3>
+            <div id="skillsList">
+                <div class="record-empty">No skills added yet.</div>
+            </div>
+        </div>
+
+        <h3 class="form-heading">Add a Skill</h3>
+
+        <div class="seeker-grid">
+            <div class="seeker-group full">
+                <label for="skillInput">Skill Name *</label>
+                <input type="text" id="skillInput"
+                       placeholder="e.g. Python, Communication, Excel">
+            </div>
+        </div>
+
+        <button type="button" class="seeker-add-btn" id="addSkillButton">
+            + Add Skill
+        </button>
+
+        <hr style="margin: 30px 0;">
+
+        <div class="saved-records">
+            <h3>Your Certifications</h3>
+            <div id="certificationList">
+                <div class="record-empty">No certifications added yet.</div>
+            </div>
+        </div>
+
+        <h3 class="form-heading">Add a Certification</h3>
+
+        <div class="seeker-grid">
+            <div class="seeker-group half">
+                <label for="certName">Certification Name</label>
+                <input type="text" id="certName">
+            </div>
+
+            <div class="seeker-group half">
+                <label for="certOrganization">Issuing Organization</label>
+                <input type="text" id="certOrganization">
+            </div>
+
+            <div class="seeker-group half">
+                <label for="certIssueDate">Issue Date</label>
+                <input type="date" id="certIssueDate">
+            </div>
+
+            <div class="seeker-group half">
+                <label for="certExpiryDate">Expiry Date</label>
+                <input type="date" id="certExpiryDate">
+            </div>
+        </div>
+
+        <button type="button" class="seeker-add-btn"
+                id="addCertificationButton">
+            + Add Certification
+        </button>
+
+        <div class="seeker-buttons">
+            <button type="button" class="back-btn"
+                    onclick="goToScreen('experienceScreen')">Back</button>
+
+            <button type="button"
+        onclick="prepareReview(); goToScreen('reviewScreen')">
+    Review Profile
+</button>
+        </div>
+    </div>
+</section>
+
+
+<!-- STEP 6: FINAL REVIEW -->
+<section id="reviewScreen" class="registration-screen details-screen seeker-screen">
+
+    <div class="seeker-card">
+        <h2>Review Your Registration</h2>
+
+        <p style="color:#777; margin-bottom:20px;">
+            Please review your information before submitting.
+        </p>
+
+        <div id="reviewSummary"></div>
+
+        <div class="seeker-buttons">
+            <button type="button" class="back-btn" id="reviewBack">
+                Back
+            </button>
+
+            <button type="button" id="finalSubmit">
+                Submit Registration
+            </button>
+        </div>
+    </div>
+</section>
+
+
+            <p class="signup-footer">
+                Already have an account?
+                <a href="../index.html">Login</a>
+            </p>
+
+        </div>
+
+    </div>
+
+    <script src="../js/register.js"></script>
+
+</body>
+</html>
