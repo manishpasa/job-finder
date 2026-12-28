@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Job Seeker Dashboard | Nepal Job Recommender</title>
+
+    <link rel="stylesheet" href="../../css/seeker/dashboard.css">
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">N</div>
+                <div>
+                    <h2>Nepal Jobs</h2>
+                    <span>Job Recommender</span>
+                </div>
+            </div>
+
+            <div class="sidebar-label">WORKSPACE</div>
+
+            <nav class="sidebar-nav">
+
+                <a href="#" class="nav-link active">
+                    <span>▦</span> Overview
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span>⌕</span> Find Jobs
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span>✧</span> Recommended Jobs
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span>♡</span> Saved Jobs
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span>▤</span> My Applications
+                </a>
+
+                <div class="sidebar-label">MY ACCOUNT</div>
+
+                <a href="#" class="nav-link">
+                    <span>▧</span> My CV / Resume
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span>♙</span> My Profile
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span>⚙</span> Settings
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="help-card">
+                    <h4>Need assistance?</h4>
+                    <p>We're here to help you find your next opportunity.</p>
+                    <a href="#">Get Support →</a>
+                </div>
+
+                <button class="logout-btn" id="logoutButton">
+                    <span>↪</span> Log Out
+                </button>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+
+                <button class="menu-toggle" id="menuToggle">
+                    ☰
+                </button>
+
+                <div class="breadcrumb">
+                    Dashboard <span>/</span> Overview
+                </div>
+
+                <div class="topbar-right">
+
+                    <button class="icon-button" aria-label="Notifications">
+                        ♧
+                        <span class="notification-dot"></span>
+                    </button>
+
+                    <div class="user-menu">
+                        <div class="avatar" id="userAvatar">U</div>
+
+                        <div class="user-details">
+                            <strong id="topUsername">Job Seeker</strong>
+                            <span>Job Seeker</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- DASHBOARD BODY -->
+            <section class="dashboard-body">
+
+                <div class="welcome-section">
+
+                    <div>
+                        <p class="eyebrow">YOUR CAREER STARTS HERE</p>
+
+                        <h1>Welcome back, <span id="welcomeUsername">there</span>!</h1>
+
+                        <p>
+                            Discover opportunities, track your applications,
+                            and take the next step in your career.
+                        </p>
+                    </div>
+
+                    <a href="#" class="primary-button">
+                        + Explore Jobs
+                    </a>
+
+                </div>
+
+
+                <!-- PROFILE COMPLETION -->
+                <section class="profile-banner">
+
+                    <div class="profile-banner-icon">♙</div>
+
+                    <div class="profile-banner-content">
+                        <h3>Complete your professional profile</h3>
+                        <p>
+                            A complete profile helps employers understand
+                            your qualifications and experience.
+                        </p>
+                    </div>
+
+                    <a href="#" class="secondary-button">
+                        Complete Profile →
+                    </a>
+
+                </section>
+
+
+                <!-- STATISTICS -->
+                <section class="stats-grid">
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Applications</span>
+                            <span class="stat-icon blue">▤</span>
+                        </div>
+                        <h2>—</h2>
+                        <p>Total applications submitted</p>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Under Review</span>
+                            <span class="stat-icon orange">◷</span>
+                        </div>
+                        <h2>—</h2>
+                        <p>Applications being reviewed</p>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Shortlisted</span>
+                            <span class="stat-icon green">✓</span>
+                        </div>
+                        <h2>—</h2>
+                        <p>Applications shortlisted</p>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Saved Jobs</span>
+                            <span class="stat-icon purple">♡</span>
+                        </div>
+                        <h2>—</h2>
+                        <p>Jobs saved for later</p>
+                    </article>
+
+                </section>
+
+
+                <!-- LOWER CONTENT -->
+                <section class="content-grid">
+
+                    <div class="content-card recommended-card">
+
+                        <div class="section-heading">
+                            <div>
+                                <h2>Recommended Jobs</h2>
+                                <p>Opportunities that may match your profile</p>
+                            </div>
+
+                            <a href="#">View all →</a>
+                        </div>
+
+                        <div class="empty-state">
+                            <div class="empty-icon">✧</div>
+                            <h3>Your recommendations are on their way</h3>
+                            <p>
+                                Complete your profile and add your skills
+                                to receive relevant job recommendations.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="content-card activity-card">
+
+                        <div class="section-heading">
+                            <div>
+                                <h2>Recent Activity</h2>
+                                <p>Your latest job search activity</p>
+                            </div>
+                        </div>
+
+                        <div class="empty-state compact">
+                            <div class="empty-icon">◷</div>
+                            <h3>No recent activity</h3>
+                            <p>Your application updates will appear here.</p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- FOOTER -->
+                <footer class="dashboard-footer">
+                    <p>© 2026 Nepal Job Recommender. All rights reserved.</p>
+                </footer>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="../../js/seeker/dashboard.js"></script>
+
+</body>
+</html>

@@ -10,7 +10,7 @@ from rest_framework.views import APIView
 from .models import JobSeekerProfile, JobProviderProfile
 from .permissions import IsJobSeeker, IsJobProvider
 from .serializers import (
-    RegisterSerializer,
+    CompleteRegistrationSerializer,
     JobSeekerProfileSerializer,
     JobProviderProfileSerializer,
 )
@@ -19,9 +19,25 @@ User = get_user_model()
 
 
 class RegisterAPIView(generics.CreateAPIView):
-    serializer_class = RegisterSerializer
+    serializer_class = CompleteRegistrationSerializer
     permission_classes = [AllowAny]
 
+    def create(self, request, *args, **kwargs):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+
+        user = serializer.save()
+
+        return Response(
+            {
+                "message": "Registration completed successfully. Please log in.",
+                "user_id": user.id,
+                "username": user.username,
+                "email": user.email,
+                "role": user.role,
+            },
+            status=201,
+        )
 
 class LoginAPIView(ObtainAuthToken):
     permission_classes = [AllowAny]

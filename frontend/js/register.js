@@ -64,11 +64,20 @@ function clearFields(ids) {
 }
 
 function validOptionalUrl(value) {
-    if (!value) return true;
+    const cleanedValue = (value || "").trim();
+
+    // Empty URL fields are allowed.
+    if (!cleanedValue) return true;
 
     try {
-        const url = new URL(value);
-        return url.protocol === "http:" || url.protocol === "https:";
+        const url = new URL(cleanedValue);
+
+        return (
+            ["http:", "https:"].includes(url.protocol) &&
+            url.hostname.includes(".") &&
+            !url.hostname.startsWith(".") &&
+            !url.hostname.endsWith(".")
+        );
     } catch {
         return false;
     }
@@ -739,27 +748,106 @@ function toggleFresherMode() {
 }
 
 
+
 // ==========================================
-// FINAL SUBMISSION - BACKEND NOT CONNECTED
+// FINAL SUBMISSION - BACKEND CONNECTED
 // ==========================================
 
-element("finalSubmit").addEventListener("click", function() {
-    prepareReview();
+async function submitRegistration() {
+    const submitButton = element("finalSubmit");
 
-    console.log("Registration data:", {
-        ...registrationData,
-        account: {
-            ...registrationData.account,
-            password: "[hidden]"
+    if (submitButton.disabled) return;
+
+    const isProvider =
+        registrationData.account.role === "JOB_PROVIDER";
+
+    const payload = {
+        account: registrationData.account
+    };
+
+    if (isProvider) {
+        payload.company = registrationData.company;
+    } else {
+        payload.personal = {
+            ...registrationData.personal,
+            is_fresher: element("isFresher").checked
+        };
+        payload.education = registrationData.education;
+        payload.experience = registrationData.experience;
+        payload.skills = registrationData.skills;
+        payload.certifications = registrationData.certifications;
+    }
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Submitting...";
+
+    showMessage("Submitting your registration...", "blue");
+
+    try {
+        const response = await fetch(
+            `${API_URL}/api/accounts/register/`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(payload)
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            let errorMessage = "Registration failed.";
+
+            if (data && typeof data === "object") {
+                errorMessage = Object.entries(data)
+                    .map(([field, errors]) => {
+                        const messages = Array.isArray(errors)
+                            ? errors.join(", ")
+                            : typeof errors === "object"
+                                ? JSON.stringify(errors)
+                                : errors;
+
+                        return `${field}: ${messages}`;
+                    })
+                    .join("\n");
+            }
+
+            showMessage(errorMessage, "red");
+            return;
         }
-    });
 
-    notify(
-        "Your frontend information has been collected. " +
-        "Registration is not submitted yet because the backend API " +
-        "connection has not been implemented."
-    );
-});
+        showMessage(
+            "Registration successful! Redirecting to login...",
+            "green"
+        );
+
+        // Do not automatically log the user in.
+        // Login remains a separate process.
+        setTimeout(() => {
+            window.location.href = "../index.html";
+        }, 1500);
+
+    } catch (error) {
+        console.error("Registration error:", error);
+
+        showMessage(
+            "Unable to connect to the server. Please check that Django is running.",
+            "red"
+        );
+
+    } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "Submit Registration";
+    }
+}
+
+element("finalSubmit").addEventListener(
+    "click",
+    submitRegistration
+);
+
 
 
 // ==========================================

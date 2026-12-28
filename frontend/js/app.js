@@ -54,14 +54,27 @@ async function login(event) {
         // Save logged-in user information
         localStorage.setItem("username", data.username);
         localStorage.setItem("role", data.role);
-
+        localStorage.setItem("user_id", data.user_id);
         message.style.color = "green";
         message.textContent = "Login successful! Welcome " + data.username;
 
         console.log("Logged in user:", data);
 
-        // Dashboard redirection will be added
-        // after we build the dashboard pages.
+       // Redirect users according to their role
+        if (data.role === "JOB_SEEKER") {
+
+    window.location.href = "pages/seeker/dashboard.html";
+
+} else if (data.role === "JOB_PROVIDER") {
+
+    window.location.href = "pages/provider/dashboard.html";
+
+} else {
+
+    message.style.color = "red";
+    message.textContent = "Your account does not have a supported dashboard.";
+
+}
 
     }
 

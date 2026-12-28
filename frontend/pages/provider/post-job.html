@@ -1,0 +1,377 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Post a Job | Nepal Job Recommender</title>
+
+    <link rel="stylesheet" href="../../css/provider/dashboard.css">
+    <link rel="stylesheet" href="../../css/provider/post-job.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">N</div>
+            <div>
+                <h2>Nepal Jobs</h2>
+                <span>Employer Workspace</span>
+            </div>
+        </div>
+
+        <div class="sidebar-label">RECRUITMENT</div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-link">
+                <span>▦</span> Overview
+            </a>
+
+            <a href="post-job.html" class="nav-link active">
+                <span>＋</span> Post a Job
+            </a>
+
+            <a href="my-jobs.html" class="nav-link">
+                <span>▤</span> My Job Posts
+            </a>
+
+            <a href="applicants.html" class="nav-link">
+                <span>♙</span> Applicants
+            </a>
+
+            <a href="shortlisted.html" class="nav-link">
+                <span>☆</span> Shortlisted
+            </a>
+
+            <div class="sidebar-label">COMPANY ACCOUNT</div>
+
+            <a href="company-profile.html" class="nav-link">
+                <span>▣</span> Company Profile
+            </a>
+
+            <a href="settings.html" class="nav-link">
+                <span>⚙</span> Settings
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <h4>Need assistance?</h4>
+                <p>We're here to help you find the right talent.</p>
+                <a href="#">Get Support →</a>
+            </div>
+
+            <button class="logout-btn" id="logoutButton">
+                ↪ Log Out
+            </button>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <button class="menu-toggle" id="menuToggle">☰</button>
+
+            <div class="breadcrumb">
+                Dashboard <span>/</span> Post a Job
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="user-menu">
+                    <div class="avatar" id="userAvatar">C</div>
+
+                    <div class="user-details">
+                        <strong id="topUsername">Company</strong>
+                        <span>Job Provider</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <section class="dashboard-body post-job-page">
+
+            <div class="page-heading">
+                <div>
+                    <p class="eyebrow">RECRUITMENT WORKSPACE</p>
+                    <h1>Post a New Job</h1>
+                    <p>Create a job listing and find the right candidates for your company.</p>
+                </div>
+            </div>
+
+
+            <div class="form-layout">
+
+                <form id="postJobForm" class="job-form" novalidate>
+
+                    <!-- JOB INFORMATION -->
+                    <section class="form-card">
+
+                        <div class="form-section-heading">
+                            <div class="form-section-icon">▤</div>
+                            <div>
+                                <h2>Job Information</h2>
+                                <p>Start with the basic details of the position.</p>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+
+                            <div class="form-group full-width">
+                                <label for="title">Job Title <span>*</span></label>
+                                <input
+                                    type="text"
+                                    id="title"
+                                    name="title"
+                                    placeholder="e.g. Frontend Developer"
+                                    maxlength="200"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="category">Job Category <span>*</span></label>
+                                <input
+                                    type="text"
+                                    id="category"
+                                    name="category"
+                                    placeholder="e.g. Information Technology"
+                                    maxlength="100"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="location">Job Location <span>*</span></label>
+                                <input
+                                    type="text"
+                                    id="location"
+                                    name="location"
+                                    placeholder="e.g. Kathmandu, Nepal"
+                                    maxlength="200"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="employmentType">Employment Type <span>*</span></label>
+
+                                <select id="employmentType" name="employment_type" required>
+                                    <option value="">Select employment type</option>
+                                    <option value="FULL_TIME">Full Time</option>
+                                    <option value="PART_TIME">Part Time</option>
+                                    <option value="CONTRACT">Contract</option>
+                                    <option value="INTERNSHIP">Internship</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- JOB DESCRIPTION -->
+                    <section class="form-card">
+
+                        <div class="form-section-heading">
+                            <div class="form-section-icon">✎</div>
+                            <div>
+                                <h2>Job Description</h2>
+                                <p>Explain the role and what the candidate will do.</p>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description">Job Description <span>*</span></label>
+
+                            <textarea
+                                id="description"
+                                name="description"
+                                rows="8"
+                                placeholder="Describe the role, responsibilities, expectations and what your company is looking for..."
+                                required
+                            ></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="requiredSkills">Required Skills</label>
+
+                            <textarea
+                                id="requiredSkills"
+                                name="required_skills"
+                                rows="4"
+                                placeholder="e.g. HTML, CSS, JavaScript, React, communication skills..."
+                            ></textarea>
+
+                            <small>Separate skills with commas for easier searching.</small>
+                        </div>
+
+                    </section>
+
+
+                    <!-- REQUIREMENTS -->
+                    <section class="form-card">
+
+                        <div class="form-section-heading">
+                            <div class="form-section-icon">✓</div>
+                            <div>
+                                <h2>Job Requirements</h2>
+                                <p>Specify the experience and number of positions available.</p>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="minExperience">Minimum Experience (Years)</label>
+
+                                <input
+                                    type="number"
+                                    id="minExperience"
+                                    name="min_experience_years"
+                                    min="0"
+                                    step="1"
+                                    value="0"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="vacancies">Number of Vacancies <span>*</span></label>
+
+                                <input
+                                    type="number"
+                                    id="vacancies"
+                                    name="vacancies"
+                                    min="1"
+                                    step="1"
+                                    value="1"
+                                    required
+                                >
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- COMPENSATION AND DEADLINE -->
+                    <section class="form-card">
+
+                        <div class="form-section-heading">
+                            <div class="form-section-icon">Rs</div>
+                            <div>
+                                <h2>Compensation & Deadline</h2>
+                                <p>Provide salary information and the application closing date.</p>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="salary">Salary</label>
+
+                                <input
+                                    type="text"
+                                    id="salary"
+                                    name="salary"
+                                    maxlength="100"
+                                    placeholder="e.g. NPR 30,000 - 50,000"
+                                >
+
+                                <small>Leave blank if the salary is negotiable or undisclosed.</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="deadline">Application Deadline</label>
+
+                                <input
+                                    type="date"
+                                    id="deadline"
+                                    name="deadline"
+                                >
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- FORM FEEDBACK -->
+                    <div id="formMessage" class="form-message" role="alert"></div>
+
+
+                    <!-- ACTIONS -->
+                    <div class="form-actions">
+
+                        <a href="dashboard.html" class="cancel-button">
+                            Cancel
+                        </a>
+
+                        <button type="submit" id="submitJobButton" class="primary-button">
+                            Publish Job →
+                        </button>
+
+                    </div>
+
+                </form>
+
+
+                <!-- SIDE INFORMATION -->
+                <aside class="form-sidebar">
+
+                    <div class="tips-card">
+                        <div class="tips-icon">✦</div>
+
+                        <h3>Tips for a great job post</h3>
+
+                        <ul>
+                            <li>Use a clear and specific job title.</li>
+                            <li>Explain responsibilities in detail.</li>
+                            <li>List the skills candidates actually need.</li>
+                            <li>Provide a realistic salary range.</li>
+                            <li>Set a reasonable application deadline.</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>Company Information</h3>
+                        <p>
+                            Your registered company name will automatically
+                            appear on the job listing.
+                        </p>
+                        <a href="company-profile.html">Manage Company Profile →</a>
+                    </div>
+
+                </aside>
+
+            </div>
+
+
+            <footer class="dashboard-footer">
+                <p>© 2026 Nepal Job Recommender. All rights reserved.</p>
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+<script src="../../js/provider/post-job.js"></script>
+
+</body>
+</html>

@@ -30,50 +30,90 @@ class AccountsAPITests(APITestCase):
 
     # REGISTRATION
 
+    
     def test_user_can_register_as_job_seeker(self):
         response = self.client.post(
             reverse("register"),
             {
-                "username": "new_seeker",
-                "email": "newseeker@test.com",
-                "password": "newpassword123",
-                "role": "JOB_SEEKER",
+                "account": {
+                    "username": "new_seeker",
+                    "email": "newseeker@test.com",
+                    "password": "newpassword123",
+                    "role": "JOB_SEEKER",
+                },
+                "personal": {
+                    "first_name": "New",
+                    "middle_name": "",
+                    "last_name": "Seeker",
+                    "date_of_birth": "2000-01-01",
+                    "gender": "Male",
+                    "marital_status": "Single",
+                    "phone": "9800000000",
+                    "district": "Kathmandu",
+                    "municipality": "Kathmandu Metropolitan City",
+                    "city_tole": "Baneshwor",
+                },
+                "education": [],
+                "experience": [],
+                "skills": [],
+                "certifications": [],
             },
+            format="json",
         )
 
-        self.assertEqual(
-            response.status_code,
-            status.HTTP_201_CREATED,
-        )
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        self.assertTrue(User.objects.filter(username="new_seeker").exists())
+
+        user = User.objects.get(username="new_seeker")
         self.assertTrue(
-            User.objects.filter(username="new_seeker").exists()
+            JobSeekerProfile.objects.filter(user=user).exists()
         )
+        self.assertTrue(user.seeker_profile.is_fresher)
+        self.assertNotIn("token", response.data)
 
     def test_user_can_register_as_job_provider(self):
         response = self.client.post(
             reverse("register"),
             {
-                "username": "new_provider",
-                "email": "newprovider@test.com",
-                "password": "newpassword123",
-                "role": "JOB_PROVIDER",
+                "account": {
+                    "username": "new_provider",
+                    "email": "newprovider@test.com",
+                    "password": "newpassword123",
+                    "role": "JOB_PROVIDER",
+                },
+                "company": {
+                    "company_name": "New Company",
+                    "email": "newprovider@test.com",
+                    "phone": "9800000000",
+                    "address": "Kathmandu, Nepal",
+                    "website": "",
+                    "social_media_link": "",
+                    "company_description": "A new company",
+                },
             },
+            format="json",
         )
 
-        self.assertEqual(
-            response.status_code,
-            status.HTTP_201_CREATED,
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+
+        user = User.objects.get(username="new_provider")
+        self.assertTrue(
+            JobProviderProfile.objects.filter(user=user).exists()
         )
+        self.assertNotIn("token", response.data)
 
     def test_registration_rejects_admin_role(self):
         response = self.client.post(
             reverse("register"),
             {
-                "username": "new_admin",
-                "email": "admin@test.com",
-                "password": "newpassword123",
-                "role": "ADMIN",
+                "account": {
+                    "username": "new_admin",
+                    "email": "admin@test.com",
+                    "password": "newpassword123",
+                    "role": "ADMIN",
+                },
             },
+            format="json",
         )
 
         self.assertEqual(
@@ -85,17 +125,31 @@ class AccountsAPITests(APITestCase):
         response = self.client.post(
             reverse("register"),
             {
-                "username": "short_password",
-                "email": "short@test.com",
-                "password": "123",
-                "role": "JOB_SEEKER",
+                "account": {
+                    "username": "short_password",
+                    "email": "short@test.com",
+                    "password": "123",
+                    "role": "JOB_SEEKER",
+                },
+                "personal": {
+                    "first_name": "Test",
+                    "last_name": "User",
+                    "date_of_birth": "2000-01-01",
+                    "gender": "Male",
+                    "phone": "9800000000",
+                    "district": "Kathmandu",
+                    "municipality": "Kathmandu Metropolitan City",
+                    "city_tole": "Baneshwor",
+                },
             },
+            format="json",
         )
 
         self.assertEqual(
             response.status_code,
             status.HTTP_400_BAD_REQUEST,
         )
+
 
     # LOGIN
 

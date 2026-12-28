@@ -24,6 +24,19 @@ class JobSeekerProfile(models.Model):
         related_name="seeker_profile",
     )
     full_name = models.CharField(max_length=150, blank=True)
+    first_name = models.CharField(max_length=100, blank=True)
+    middle_name = models.CharField(max_length=100, blank=True)
+    last_name = models.CharField(max_length=100, blank=True)
+
+    date_of_birth = models.DateField(null=True, blank=True)
+    gender = models.CharField(max_length=20, blank=True)
+    marital_status = models.CharField(max_length=20, blank=True)
+
+    district = models.CharField(max_length=100, blank=True)
+    municipality = models.CharField(max_length=150, blank=True)
+    city_tole = models.CharField(max_length=150, blank=True)
+
+    is_fresher = models.BooleanField(default=False)
     phone = models.CharField(max_length=20, blank=True)
     address = models.CharField(max_length=255, blank=True)
     headline = models.CharField(max_length=200, blank=True)
@@ -46,6 +59,7 @@ class JobProviderProfile(models.Model):
     )
     company_name = models.CharField(max_length=200)
     company_description = models.TextField(blank=True)
+    social_media_link = models.URLField(blank=True)
     website = models.URLField(blank=True)
     address = models.CharField(max_length=255, blank=True)
     phone = models.CharField(max_length=20, blank=True)

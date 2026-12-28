@@ -43,7 +43,7 @@ class WorkExperience(models.Model):
         on_delete=models.CASCADE,
         related_name="work_experiences"
     )
-
+    employment_type = models.CharField(max_length=30, blank=True)
     job_title = models.CharField(max_length=150)
     company = models.CharField(max_length=200)
     location = models.CharField(max_length=200, blank=True)

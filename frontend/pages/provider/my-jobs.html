@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Job Posts | Nepal Job Recommender</title>
+
+    <link rel="stylesheet" href="../../css/provider/dashboard.css">
+    <link rel="stylesheet" href="../../css/provider/my-jobs.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">N</div>
+            <div>
+                <h2>Nepal Jobs</h2>
+                <span>Employer Workspace</span>
+            </div>
+        </div>
+
+        <div class="sidebar-label">RECRUITMENT</div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-link">
+                <span>▦</span> Overview
+            </a>
+
+            <a href="post-job.html" class="nav-link">
+                <span>＋</span> Post a Job
+            </a>
+
+            <a href="my-jobs.html" class="nav-link active">
+                <span>▤</span> My Job Posts
+            </a>
+
+            <a href="applicants.html" class="nav-link">
+                <span>♙</span> Applicants
+            </a>
+
+            <a href="shortlisted.html" class="nav-link">
+                <span>☆</span> Shortlisted
+            </a>
+
+            <div class="sidebar-label">COMPANY ACCOUNT</div>
+
+            <a href="company-profile.html" class="nav-link">
+                <span>▣</span> Company Profile
+            </a>
+
+            <a href="settings.html" class="nav-link">
+                <span>⚙</span> Settings
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <h4>Need assistance?</h4>
+                <p>We're here to help you find the right talent.</p>
+                <a href="#">Get Support →</a>
+            </div>
+
+            <button class="logout-btn" id="logoutButton">
+                ↪ Log Out
+            </button>
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <button class="menu-toggle" id="menuToggle">☰</button>
+
+            <div class="breadcrumb">
+                Dashboard <span>/</span> My Job Posts
+            </div>
+
+            <div class="topbar-right">
+                <div class="user-menu">
+                    <div class="avatar" id="userAvatar">C</div>
+
+                    <div class="user-details">
+                        <strong id="topUsername">Company</strong>
+                        <span>Job Provider</span>
+                    </div>
+                </div>
+            </div>
+
+        </header>
+
+
+        <section class="dashboard-body my-jobs-page">
+
+            <div class="jobs-heading">
+                <div>
+                    <p class="eyebrow">RECRUITMENT WORKSPACE</p>
+                    <h1>My Job Posts</h1>
+                    <p>Manage and monitor the jobs published by your company.</p>
+                </div>
+
+                <a href="post-job.html" class="primary-button">
+                    + Post a New Job
+                </a>
+            </div>
+
+
+            <div class="job-statistics">
+
+                <div class="job-stat-card">
+                    <span>Total Jobs</span>
+                    <h2 id="totalJobs">0</h2>
+                </div>
+
+                <div class="job-stat-card">
+                    <span>Active Jobs</span>
+                    <h2 id="activeJobs">0</h2>
+                </div>
+
+                <div class="job-stat-card">
+                    <span>Inactive Jobs</span>
+                    <h2 id="inactiveJobs">0</h2>
+                </div>
+
+            </div>
+
+
+            <div class="jobs-container">
+
+                <div class="jobs-toolbar">
+
+                    <div>
+                        <h2>Published Listings</h2>
+                        <p>All your company's job advertisements.</p>
+                    </div>
+
+                    <div class="jobs-filters">
+
+                        <input
+                            type="search"
+                            id="jobSearch"
+                            placeholder="Search job titles..."
+                        >
+
+                        <select id="statusFilter">
+                            <option value="ALL">All Jobs</option>
+                            <option value="ACTIVE">Active</option>
+                            <option value="INACTIVE">Inactive</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div id="jobsList" class="jobs-list">
+
+                    <div class="jobs-loading">
+                        Loading your job posts...
+                    </div>
+
+                </div>
+
+                <div id="jobsMessage" class="jobs-message"></div>
+
+            </div>
+
+
+            <footer class="dashboard-footer">
+                <p>© 2026 Nepal Job Recommender. All rights reserved.</p>
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="../../js/provider/my-jobs.js"></script>
+
+</body>
+</html>
+    

@@ -63,15 +63,16 @@ class WorkExperienceSerializer(serializers.ModelSerializer):
     class Meta:
         model = WorkExperience
         fields = [
-            "id",
-            "job_title",
-            "company",
-            "location",
-            "start_date",
-            "end_date",
-            "is_current",
-            "description",
-        ]
+    "id",
+    "job_title",
+    "company",
+    "employment_type",
+    "location",
+    "start_date",
+    "end_date",
+    "is_current",
+    "description",
+]
         read_only_fields = ["id"]
 
     def validate(self, data):
