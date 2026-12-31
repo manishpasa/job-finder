@@ -1,0 +1,243 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Company Profile | Nepal Jobs</title>
+
+    <link rel="stylesheet" href="../../css/provider/dashboard.css">
+    <link rel="stylesheet" href="../../css/provider/company-profile.css">
+    <link rel="stylesheet" href="../../css/common/components.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <div id="providerSidebar"></div>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <button class="menu-toggle" id="menuToggle"
+                    aria-label="Toggle navigation">☰</button>
+
+            <div class="breadcrumb">
+                Dashboard <span>/</span> Company Profile
+            </div>
+
+            <div class="topbar-right">
+                <div class="user-menu">
+                    <div class="avatar" id="userAvatar">E</div>
+
+                    <div class="user-details">
+                        <strong id="topUsername">Employer</strong>
+                        <span>Job Provider</span>
+                    </div>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="dashboard-body company-profile-page">
+
+            <!-- PAGE HEADING -->
+
+
+
+            <!-- PROFILE COMPLETION -->
+
+            <section class="company-completion-card">
+
+                <div class="company-completion-info">
+
+                    <div>
+                        <span>PROFILE COMPLETION</span>
+                        <h2 id="companyCompletion">0%</h2>
+                        <p id="companyCompletionMessage">
+                            Complete your company information.
+                        </p>
+                    </div>
+
+
+<div class="profile-heading-actions">
+
+    <button type="button"
+            id="editCompanyProfile"
+            class="company-save-button"
+            hidden>
+        Edit Profile
+    </button>
+
+    <button type="button"
+            id="cancelCompanyEdit"
+            class="company-reset-button"
+            hidden>
+        Cancel
+    </button>
+
+    <button type="submit"
+            form="companyProfileForm"
+            id="saveCompanyProfile"
+            class="company-save-button"
+            hidden>
+        Save Changes
+    </button>
+
+</div>
+                </div>
+
+                <div class="company-progress-track">
+                    <div
+                        class="company-progress-fill"
+                        id="companyProgressFill">
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- MAIN CONTENT -->
+
+            <div class="company-profile-layout">
+
+    <section class="company-editor">
+
+        <div class="company-section-heading">
+            <div>
+                <h2>Company Information</h2>
+                <p>Your organization's identity and contact details.</p>
+            </div>
+
+            <span class="company-status" id="companySaveStatus">
+                Loading...
+            </span>
+        </div>
+
+        <form id="companyProfileForm">
+
+            <!-- BASIC INFORMATION -->
+
+            <div class="company-form-section">
+
+                <div class="company-form-heading">
+                    <div class="company-section-number">01</div>
+                    <div>
+                        <h3>Basic Information</h3>
+                        <p>Your company's identity.</p>
+                    </div>
+                </div>
+
+                <div class="company-form-grid">
+
+                    <div class="company-field full-width">
+                        <span>Company Name</span>
+                        <strong data-view="company_name">—</strong>
+
+                        <input data-field="company_name"
+                               type="text"
+                               maxlength="200"
+                               required
+                               hidden>
+                    </div>
+
+                    <div class="company-field full-width">
+                        <span>Company Description</span>
+                        <strong data-view="company_description"
+                                class="company-readable-text">—</strong>
+
+                        <textarea data-field="company_description"
+                                  rows="6"
+                                  hidden></textarea>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CONTACT INFORMATION -->
+
+            <div class="company-form-section">
+
+                <div class="company-form-heading">
+                    <div class="company-section-number">02</div>
+                    <div>
+                        <h3>Contact Information</h3>
+                        <p>How candidates can reach your company.</p>
+                    </div>
+                </div>
+
+                <div class="company-form-grid">
+
+                    <div class="company-field">
+                        <span>Contact Phone</span>
+                        <strong data-view="phone">—</strong>
+
+                        <input data-field="phone"
+                               type="tel"
+                               maxlength="20"
+                               hidden>
+                    </div>
+
+                    <div class="company-field">
+                        <span>Company Website</span>
+                        <strong data-view="website">—</strong>
+
+                        <input data-field="website"
+                               type="url"
+                               placeholder="https://example.com"
+                               hidden>
+                    </div>
+
+                    <div class="company-field full-width">
+                        <span>Company Address</span>
+                        <strong data-view="address">—</strong>
+
+                        <input data-field="address"
+                               type="text"
+                               maxlength="255"
+                               hidden>
+                    </div>
+
+                    <div class="company-field full-width">
+                        <span>Social Media Link</span>
+                        <strong data-view="social_media_link">—</strong>
+
+                        <input data-field="social_media_link"
+                               type="url"
+                               placeholder="https://linkedin.com/company/..."
+                               hidden>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</div>
+
+
+            <footer class="dashboard-footer">
+                <p>© 2026 Nepal Jobs. All rights reserved.</p>
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="../../js/provider/sidebar.js"></script>
+<script src="../../js/provider/company-profile.js"></script>
+
+</body>
+</html>
+```

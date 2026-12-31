@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employer Dashboard | Nepal Jobs</title>
+
+    <link rel="stylesheet" href="../../css/provider/dashboard.css">
+    <link rel="stylesheet" href="../../css/common/components.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <div id="providerSidebar"></div>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle"
+                    aria-label="Toggle navigation">☰</button>
+
+            <div class="breadcrumb">
+                Dashboard <span>/</span> Overview
+            </div>
+
+            <div class="topbar-right">
+                <div class="user-menu">
+                    <div class="avatar" id="userAvatar">E</div>
+                    <div class="user-details">
+                        <strong id="topUsername">Employer</strong>
+                        <span>Job Provider</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="dashboard-body">
+
+            <div class="welcome-section">
+                <div>
+                    <p class="eyebrow">EMPLOYER WORKSPACE</p>
+                    <h1>
+                        Welcome back,
+                        <span id="welcomeUsername">Employer</span>!
+                    </h1>
+                    <p>
+                        Manage your job posts and discover talented candidates
+                        for your company.
+                    </p>
+                </div>
+
+                <a href="post-job.html" class="primary-button">
+                    + Post a Job
+                </a>
+            </div>
+
+            <section class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Jobs Posted</span>
+                        <span class="stat-icon blue">▤</span>
+                    </div>
+                    <h2 id="totalJobs">—</h2>
+                    <p>All jobs posted by you</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Applicants</span>
+                        <span class="stat-icon purple">♙</span>
+                    </div>
+                    <h2 id="totalApplicants">—</h2>
+                    <p>Applications received</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Unreviewed Applicants</span>
+                        <span class="stat-icon orange">◷</span>
+                    </div>
+                    <h2 id="unreviewedApplicants">—</h2>
+                    <p>Applications awaiting review</p>
+                </article>
+
+            </section>
+
+            <section class="content-grid">
+
+                <div class="content-card">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Recent Jobs</h2>
+                            <p>Your latest job listings</p>
+                        </div>
+                        <a href="my-jobs.html">View all →</a>
+                    </div>
+
+                    <div id="recentJobs">
+                        <div class="empty-state">
+                            <h3>Loading job posts...</h3>
+                            <p>Please wait while we load your listings.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Recent Applicants</h2>
+                            <p>Your latest applications</p>
+                        </div>
+                        <a href="all-applicants.html">View all →</a>
+                    </div>
+
+                    <div id="recentApplicants">
+                        <div class="empty-state compact">
+                            <h3>Loading applicants...</h3>
+                            <p>Please wait while we load applications.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <footer class="dashboard-footer">
+                <p>© 2026 Nepal Jobs. All rights reserved.</p>
+            </footer>
+
+        </section>
+    </main>
+</div>
+<script src="../../js/provider/sidebar.js"></script>
+<script src="../../js/provider/dashboard.js"></script>
+
+</body>
+</html>

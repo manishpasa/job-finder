@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My CV Builder | Nepal Jobs</title>
+
+    <link rel="stylesheet" href="../../css/seeker/dashboard.css">
+    <link rel="stylesheet" href="../../css/seeker/my-cv.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <div id="seekerSidebar"></div>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle">☰</button>
+
+            <div class="breadcrumb">
+                <span>Job Seeker</span>
+                <span>/</span>
+                <strong>My CV / Resume</strong>
+            </div>
+
+            <div class="topbar-user">
+                <span id="topUsername"></span>
+                <div class="user-avatar" id="userAvatar"></div>
+            </div>
+        </header>
+
+        <div class="dashboard-body cv-builder-page">
+
+            <!-- PAGE HEADING -->
+            <section class="cv-page-heading">
+                <div>
+                    <span class="cv-eyebrow">CAREER DOCUMENTS</span>
+                    <h1>CV Builder</h1>
+                    <p>Create a professional resume using your profile information.</p>
+                </div>
+
+                <div class="cv-heading-actions">
+                    <span id="cvSaveStatus">Loading your CV...</span>
+                    <button id="downloadCVButton" class="cv-download-button" disabled>
+                        ↓ Download PDF
+                    </button>
+                </div>
+            </section>
+
+            <!-- COMPLETION OVERVIEW -->
+            <section class="cv-overview">
+                <div>
+                    <span>CV COMPLETION</span>
+                    <h2 id="cvCompletion">0%</h2>
+                    <p id="cvCompletionMessage">Complete your profile to build your CV.</p>
+                </div>
+
+                <div class="cv-progress-track">
+                    <div id="cvProgressFill" class="cv-progress-fill"></div>
+                </div>
+            </section>
+
+            <!-- BUILDER WORKSPACE -->
+            <section class="cv-workspace">
+
+                <!-- LEFT EDITOR -->
+                <div class="cv-editor">
+
+                    <div class="cv-panel-heading">
+                        <div>
+                            <h2>CV Information</h2>
+                            <p>Your existing profile information will appear here.</p>
+                        </div>
+                    </div>
+
+                    <!-- TEMPLATE SELECTION -->
+                    <section class="cv-editor-section">
+                        <h3>Choose a Template</h3>
+
+                        <div class="cv-template-options">
+
+                            <button class="cv-template-option active"
+                                data-template="classic" type="button">
+                                <span class="template-preview classic-preview"></span>
+                                <strong>Classic</strong>
+                            </button>
+
+                            <button class="cv-template-option"
+                                data-template="modern" type="button">
+                                <span class="template-preview modern-preview"></span>
+                                <strong>Modern</strong>
+                            </button>
+
+                            <button class="cv-template-option"
+                                data-template="minimal" type="button">
+                                <span class="template-preview minimal-preview"></span>
+                                <strong>Minimal</strong>
+                            </button>
+
+                        </div>
+                    </section>
+
+                    <!-- PERSONAL INFORMATION -->
+                    <section class="cv-editor-section">
+                        <div class="cv-section-title">
+                            <h3>Personal Information</h3>
+                            <a href="profile.html">Edit Profile ↗</a>
+                        </div>
+
+                        <div class="cv-form-grid">
+                            <label>
+                                Full Name
+                                <input id="cvFullName" type="text" readonly>
+                            </label>
+
+                            <label>
+                                Professional Title
+                                <input id="cvProfessionalTitle" type="text" readonly>
+                            </label>
+
+                            <label>
+                                Email
+                                <input id="cvEmail" type="email" readonly>
+                            </label>
+
+                            <label>
+                                Phone
+                                <input id="cvPhone" type="tel" readonly>
+                            </label>
+
+                            <label class="full-width">
+                                Address
+                                <input id="cvAddress" type="text" readonly>
+                            </label>
+
+                            <label class="full-width">
+                                Professional Summary
+                                <textarea id="cvObjective" rows="4" readonly></textarea>
+                            </label>
+                        </div>
+                    </section>
+
+                    <!-- EDUCATION -->
+                    <section class="cv-editor-section">
+                        <div class="cv-section-title">
+                            <h3>Education</h3>
+                            <a href="profile.html">Manage ↗</a>
+                        </div>
+
+                        <div id="cvEducationEditor" class="cv-record-editor">
+                            Loading education...
+                        </div>
+                    </section>
+
+                    <!-- EXPERIENCE -->
+                    <section class="cv-editor-section">
+                        <div class="cv-section-title">
+                            <h3>Work Experience</h3>
+                            <a href="profile.html">Manage ↗</a>
+                        </div>
+
+                        <div id="cvExperienceEditor" class="cv-record-editor">
+                            Loading experience...
+                        </div>
+                    </section>
+
+                    <!-- SKILLS -->
+                    <section class="cv-editor-section">
+                        <div class="cv-section-title">
+                            <h3>Skills</h3>
+                            <a href="profile.html">Manage ↗</a>
+                        </div>
+
+                        <div id="cvSkillsEditor" class="cv-record-editor">
+                            Loading skills...
+                        </div>
+                    </section>
+
+                    <!-- CERTIFICATIONS -->
+                    <section class="cv-editor-section">
+                        <div class="cv-section-title">
+                            <h3>Certifications</h3>
+                            <a href="profile.html">Manage ↗</a>
+                        </div>
+
+                        <div id="cvCertificationEditor" class="cv-record-editor">
+                            Loading certifications...
+                        </div>
+                    </section>
+
+                </div>
+
+                <!-- RIGHT PREVIEW -->
+                <div class="cv-preview-panel">
+
+                    <div class="cv-preview-heading">
+                        <div>
+                            <h2>Live Preview</h2>
+                            <p>Your resume document</p>
+                        </div>
+
+                        <span class="cv-preview-indicator">
+                            LIVE
+                        </span>
+                    </div>
+
+                    <div class="cv-paper-wrapper">
+                        <article id="cvPreview" class="cv-paper classic">
+
+                            <div class="cv-paper-loading">
+                                Preparing your resume...
+                            </div>
+
+                        </article>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <footer class="dashboard-footer">
+                <p>© 2026 Nepal Jobs. All rights reserved.</p>
+            </footer>
+
+        </div>
+    </main>
+</div>
+
+<script src="../../js/seeker/sidebar.js"></script>
+<script src="../../js/seeker/my-cv.js"></script>
+
+</body>
+</html>

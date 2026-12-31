@@ -34,7 +34,6 @@
     margin-bottom: 8px;
 }
 
-
 /* =========================================
    BUTTONS
 ========================================= */
@@ -61,14 +60,13 @@
     background: #1d4ed8;
 }
 
-
 /* =========================================
    STATISTICS
 ========================================= */
 
 .job-statistics {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 18px;
     margin-bottom: 25px;
 }
@@ -91,7 +89,6 @@
     margin-top: 12px;
 }
 
-
 /* =========================================
    JOBS CONTAINER
 ========================================= */
@@ -100,7 +97,9 @@
     background: #ffffff;
     border: 1px solid #e5eaf2;
     border-radius: 12px;
-    overflow: hidden;
+
+    /* Important: allows dropdown outside container */
+    overflow: visible;
 }
 
 .jobs-toolbar {
@@ -150,7 +149,6 @@
     border-color: #3b82f6;
 }
 
-
 /* =========================================
    JOB LIST
 ========================================= */
@@ -158,16 +156,24 @@
 .jobs-list {
     display: flex;
     flex-direction: column;
+    overflow: visible;
 }
 
 .job-item {
-    padding: 23px;
-    border-bottom: 1px solid #edf0f5;
+    position: relative;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 20px;
-    transition: background 0.2s;
+
+    padding: 23px;
+    border-bottom: 1px solid #edf0f5;
+
+    cursor: pointer;
+    overflow: visible;
+
+    transition: background 0.2s ease,
+                box-shadow 0.2s ease;
 }
 
 .job-item:last-child {
@@ -178,9 +184,20 @@
     background: #fafcff;
 }
 
+/* Keep the active card above neighboring cards */
+.job-item:has(.job-menu.show) {
+    z-index: 10;
+}
+
+.job-item:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: -2px;
+}
+
 .job-main {
     flex: 1;
     min-width: 0;
+    padding-right: 45px;
 }
 
 .job-title-row {
@@ -214,6 +231,11 @@
     color: #64748b;
 }
 
+.job-status.expired {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
 .job-meta {
     display: flex;
     flex-wrap: wrap;
@@ -236,49 +258,131 @@
     max-width: 650px;
 }
 
-.job-actions {
+/* =========================================
+   JOB SKILLS
+========================================= */
+
+.job-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.job-skill-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #dbeafe;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.job-no-skills {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.job-applicants-hint {
+    margin-top: 16px;
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* =========================================
+   THREE-DOT MENU
+========================================= */
+
+.job-menu-container {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 20;
+}
+
+.job-menu-button {
+    width: 36px;
+    height: 36px;
+
     display: flex;
     align-items: center;
-    gap: 9px;
-    flex-shrink: 0;
-}
+    justify-content: center;
 
-.job-action-button {
-    border: 1px solid #dce3ed;
-    background: white;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+
     color: #475569;
-    border-radius: 7px;
-    padding: 9px 12px;
-    font-size: 11px;
-    font-weight: 650;
+    font-size: 24px;
+    font-weight: bold;
+
     cursor: pointer;
-    transition: 0.2s;
+    transition: background 0.2s ease;
 }
 
-.job-action-button:hover {
+.job-menu-button:hover {
     background: #f1f5f9;
 }
 
-.job-action-button.deactivate {
-    color: #b45309;
-    border-color: #fde68a;
+/* =========================================
+   DROPDOWN MENU
+========================================= */
+
+.job-menu {
+    position: absolute;
+    top: 42px;
+    right: 0;
+
+    width: 175px;
+    padding: 6px;
+
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+
+    display: none;
+    z-index: 100;
 }
 
-.job-action-button.activate {
-    color: #15803d;
-    border-color: #bbf7d0;
+.job-menu.show {
+    display: block;
 }
 
-.job-action-button.delete {
+.job-menu button {
+    display: block;
+    width: 100%;
+
+    padding: 10px 12px;
+
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+
+    color: #334155;
+    font-size: 13px;
+    text-align: left;
+
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.job-menu button:hover {
+    background: #f1f5f9;
+}
+
+.job-menu .delete-option {
     color: #dc2626;
-    border-color: #fecaca;
 }
 
-.job-action-button:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
+.job-menu .delete-option:hover {
+    background: #fef2f2;
 }
-
 
 /* =========================================
    LOADING / EMPTY / ERROR
@@ -325,7 +429,6 @@
     color: #b91c1c;
 }
 
-
 /* =========================================
    RESPONSIVE DESIGN
 ========================================= */
@@ -333,12 +436,10 @@
 @media (max-width: 1000px) {
     .job-item {
         align-items: flex-start;
-        flex-direction: column;
     }
 
-    .job-actions {
-        width: 100%;
-        flex-wrap: wrap;
+    .job-statistics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
@@ -350,10 +451,6 @@
     .jobs-heading {
         align-items: flex-start;
         flex-direction: column;
-    }
-
-    .job-statistics {
-        grid-template-columns: 1fr;
     }
 
     .jobs-toolbar {
@@ -369,9 +466,17 @@
         flex: 1;
         min-width: 0;
     }
+
+    .job-item {
+        padding: 20px;
+    }
 }
 
 @media (max-width: 480px) {
+    .job-statistics {
+        grid-template-columns: 1fr;
+    }
+
     .jobs-filters {
         flex-direction: column;
     }
@@ -381,12 +486,11 @@
         width: 100%;
     }
 
-    .job-actions {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    .job-main {
+        padding-right: 35px;
     }
 
-    .job-action-button {
-        width: 100%;
+    .job-menu {
+        width: 160px;
     }
 }

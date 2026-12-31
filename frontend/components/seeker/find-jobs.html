@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Jobs | Nepal Jobs</title>
+    <link rel="stylesheet" href="../../css/seeker/dashboard.css">
+    <link rel="stylesheet" href="../../css/seeker/find-jobs.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SHARED SIDEBAR -->
+    <div id="seekerSidebar"></div>
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle">☰</button>
+
+            <div class="breadcrumb">
+                <span>Job Seeker</span>
+                <span>/</span>
+                <strong>Find Jobs</strong>
+            </div>
+
+            <div class="topbar-user">
+                <span id="topUsername"></span>
+                <div class="user-avatar" id="userAvatar"></div>
+            </div>
+        </header>
+
+        <div class="dashboard-body">
+
+            <!-- PAGE INTRO -->
+            <section class="find-jobs-heading">
+                <div>
+                    <h1>Find Your Next Opportunity</h1>
+                    <p>Discover jobs that match your skills, experience and career goals.</p>
+                </div>
+                <div class="jobs-count">
+                    <strong id="totalJobs">0</strong>
+                    <span>Jobs Available</span>
+                </div>
+            </section>
+
+            <!-- SEARCH -->
+            <section class="job-search-panel">
+                <div class="search-input-wrapper">
+                    <label for="jobSearch">Search Jobs</label>
+                    <input
+                        type="text"
+                        id="jobSearch"
+                        placeholder="Job title, skills or keywords..."
+                    >
+                </div>
+
+                <div class="search-input-wrapper">
+                    <label for="locationFilter">Location</label>
+                    <input
+                        type="text"
+                        id="locationFilter"
+                        placeholder="Enter location..."
+                    >
+                </div>
+
+                <button id="searchButton" class="search-button">
+                    Search Jobs
+                </button>
+            </section>
+
+            <!-- FILTERS AND JOB LIST -->
+            <section class="find-jobs-layout">
+
+                <aside class="job-filter-panel">
+
+                    <div class="filter-heading">
+                        <h2>Filters</h2>
+                        <button id="clearFilters">Clear All</button>
+                    </div>
+
+                    <div class="filter-group">
+                        <h3>Employment Type</h3>
+
+                        <label>
+                            <input type="checkbox" name="employmentType" value="FULL_TIME">
+                            Full Time
+                        </label>
+
+                        <label>
+                            <input type="checkbox" name="employmentType" value="PART_TIME">
+                            Part Time
+                        </label>
+
+                        <label>
+                            <input type="checkbox" name="employmentType" value="CONTRACT">
+                            Contract
+                        </label>
+
+                        <label>
+                            <input type="checkbox" name="employmentType" value="INTERNSHIP">
+                            Internship
+                        </label>
+                    </div>
+
+                </aside>
+
+                <div class="job-results">
+
+                    <div class="job-results-heading">
+                        <div>
+                            <h2>Available Jobs</h2>
+                            <p id="resultsMessage">Explore current opportunities.</p>
+                        </div>
+
+                        <select id="sortJobs">
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                        </select>
+                    </div>
+
+                    <div id="jobsContainer">
+                        <div class="jobs-loading">
+                            Loading available jobs...
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="../../js/seeker/sidebar.js"></script>
+<script src="../../js/seeker/find-jobs.js"></script>
+
+</body>
+</html>

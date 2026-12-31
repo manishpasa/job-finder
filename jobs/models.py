@@ -39,3 +39,29 @@ class Job(models.Model):
 
     def __str__(self):
         return self.title
+class JobSkill(models.Model):
+
+    job = models.ForeignKey(
+        Job,
+        on_delete=models.CASCADE,
+        related_name="skills"
+    )
+
+    skill = models.ForeignKey(
+        "cv_builder.SkillCatalogue",
+        on_delete=models.PROTECT,
+        related_name="job_requirements"
+    )
+
+    is_required = models.BooleanField(default=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["job", "skill"],
+                name="unique_job_skill"
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.job.title} - {self.skill.name}"

@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Applicants | Nepal Jobs</title>
+
+    <link rel="stylesheet" href="../../css/provider/dashboard.css">
+    <link rel="stylesheet" href="../../css/provider/applicants.css">
+    <link rel="stylesheet" href="../../css/common/components.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <div id="providerSidebar"></div>
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="Toggle navigation">
+                ☰
+            </button>
+
+            <div class="breadcrumb">
+                My Jobs <span>/</span> Applicants
+            </div>
+
+            <div class="topbar-right">
+                <div class="user-menu">
+                    <div class="avatar" id="userAvatar">E</div>
+
+                    <div class="user-details">
+                        <strong id="topUsername">Employer</strong>
+                        <span>Job Provider</span>
+                    </div>
+                </div>
+            </div>
+
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <section class="dashboard-body applicants-page">
+
+            <!-- PAGE HEADING -->
+            <div class="applicants-heading">
+
+                <div>
+                    <p class="eyebrow">CANDIDATE MANAGEMENT</p>
+
+                    <h1>Applicants</h1>
+
+                    <p>
+                        Review candidates who have applied for your job.
+                    </p>
+                </div>
+
+                <a href="my-jobs.html" class="back-button">
+                    ← Back to My Jobs
+                </a>
+
+            </div>
+
+            <!-- SELECTED JOB INFORMATION -->
+            <section class="selected-job-card">
+
+                <div>
+                    <span class="selected-job-label">APPLICANTS FOR</span>
+
+                    <h2 id="jobTitle">Loading job details...</h2>
+
+                    <p id="jobMeta">
+                        Please wait while we load the job information.
+                    </p>
+                </div>
+
+                <div class="applicant-count">
+                    <span>Total Applicants</span>
+                    <h2 id="applicantCount">—</h2>
+                </div>
+
+            </section>
+
+            <!-- STATISTICS -->
+            <section class="applicant-statistics">
+
+                <article class="applicant-stat-card">
+                    <span>Total Applications</span>
+                    <h2 id="totalApplications">—</h2>
+                </article>
+
+                <article class="applicant-stat-card">
+                    <span>Pending Review</span>
+                    <h2 id="pendingApplications">—</h2>
+                </article>
+
+                <article class="applicant-stat-card">
+                    <span>Shortlisted</span>
+                    <h2 id="shortlistedApplications">—</h2>
+                </article>
+
+                <article class="applicant-stat-card">
+                    <span>Hired</span>
+                    <h2 id="hiredApplications">—</h2>
+                </article>
+
+            </section>
+
+            <!-- APPLICANT LIST -->
+            <section class="applicants-container">
+
+                <div class="applicants-toolbar">
+
+                    <div>
+                        <h2>Candidate Applications</h2>
+                        <p>Review and explore your applicants.</p>
+                    </div>
+
+
+<div class="applicants-filters">
+
+    <input
+        type="search"
+        id="applicantSearch"
+        placeholder="Search applicants..."
+        aria-label="Search applicants">
+
+    <select
+        id="applicantStatusFilter"
+        aria-label="Filter by application status">
+
+        <option value="ALL">All Statuses</option>
+        <option value="PENDING">Pending</option>
+        <option value="SHORTLISTED">Shortlisted</option>
+        <option value="REJECTED">Rejected</option>
+        <option value="HIRED">Hired</option>
+
+    </select>
+
+    <select
+        id="applicantSort"
+        aria-label="Sort applicants">
+
+        <option value="match">Highest Match</option>
+        <option value="newest">Newest First</option>
+        <option value="oldest">Oldest First</option>
+
+    </select>
+
+</div>
+
+
+                </div>
+
+                <div id="applicantsMessage" class="applicants-message"></div>
+
+                <div id="applicantsList">
+
+                    <div class="applicants-loading">
+                        Loading applications...
+                    </div>
+
+                </div>
+
+            </section>
+
+            <footer class="dashboard-footer">
+                <p>© 2026 Nepal Jobs. All rights reserved.</p>
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="../../js/provider/sidebar.js"></script>
+<script src="../../js/provider/applicants.js"></script>
+
+</body>
+</html>

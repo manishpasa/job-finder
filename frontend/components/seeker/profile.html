@@ -1,0 +1,346 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Nepal Jobs</title>
+
+    <link rel="stylesheet" href="../../css/seeker/dashboard.css">
+    <link rel="stylesheet" href="../../css/seeker/profile.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <div id="seekerSidebar"></div>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle">☰</button>
+
+            <div class="breadcrumb">
+                <span>Job Seeker</span>
+                <span>/</span>
+                <strong>My Profile</strong>
+            </div>
+
+            <div class="topbar-user">
+                <span id="topUsername"></span>
+                <div class="user-avatar" id="userAvatar"></div>
+            </div>
+        </header>
+
+        <div class="dashboard-body">
+
+            <section class="profile-page-heading">
+                <div>
+                    <h1>My Profile</h1>
+                    <p>Manage your personal information and professional identity.</p>
+                </div>
+
+                <div class="profile-heading-actions">
+                    <span class="profile-account-label">Job Seeker Account</span>
+                    <button type="button" id="editProfileButton" class="primary-button">
+                        Edit Profile
+                    </button>
+                    <button type="button" id="cancelEditButton" class="secondary-button" hidden>
+                        Cancel
+                    </button>
+                    <button type="button" id="saveProfileButton" class="primary-button" hidden>
+                        Save Changes
+                    </button>
+                </div>
+            </section>
+
+            <p id="profileMessage" class="profile-message" aria-live="polite"></p>
+
+            <!-- PROFILE OVERVIEW -->
+
+            <section class="profile-overview">
+                <div class="profile-avatar" id="profileAvatar">U</div>
+
+                <div class="profile-overview-info">
+                    <h2 id="profileDisplayName">Your Name</h2>
+                    <p id="profileHeadline">Professional headline not added</p>
+                    <span id="profileLocation">Location not added</span>
+                </div>
+
+                <div class="profile-overview-status">
+                    <span class="profile-status-dot"></span>
+                    Job Seeker
+                </div>
+            </section>
+
+            <!-- PERSONAL INFORMATION -->
+
+            <section class="profile-section">
+                <div class="profile-section-heading">
+                    <div>
+                        <h2>Personal Information</h2>
+                        <p>Your basic personal details.</p>
+                    </div>
+                </div>
+
+                <div class="profile-display-grid">
+                    <div class="profile-display-field">
+                        <span>First Name</span>
+                        <strong data-display="first_name">—</strong>
+                        <input data-field="first_name" type="text" maxlength="100" required hidden>
+                    </div>
+
+                    <div class="profile-display-field">
+                        <span>Middle Name</span>
+                        <strong data-display="middle_name">—</strong>
+                        <input data-field="middle_name" type="text" maxlength="100" hidden>
+                    </div>
+
+                    <div class="profile-display-field">
+                        <span>Last Name</span>
+                        <strong data-display="last_name">—</strong>
+                        <input data-field="last_name" type="text" maxlength="100" required hidden>
+                    </div>
+
+                    <div class="profile-display-field">
+                        <span>Date of Birth</span>
+                        <strong data-display="date_of_birth">—</strong>
+                        <input data-field="date_of_birth" type="date" hidden>
+                    </div>
+
+                    <div class="profile-display-field">
+                        <span>Gender</span>
+                        <strong data-display="gender">—</strong>
+                        <select data-field="gender" hidden>
+                            <option value="">Select gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="profile-display-field">
+                        <span>Marital Status</span>
+                        <strong data-display="marital_status">—</strong>
+                        <select data-field="marital_status" hidden>
+                            <option value="">Select status</option>
+                            <option value="Single">Single</option>
+                            <option value="Married">Married</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CONTACT AND LOCATION -->
+
+            <section class="profile-section">
+                <div class="profile-section-heading">
+                    <div>
+                        <h2>Contact & Location</h2>
+                        <p>Your contact details and current address.</p>
+                    </div>
+                </div>
+
+                <div class="profile-display-grid">
+                    <div class="profile-display-field">
+                        <span>Username</span>
+                        <strong id="accountUsername">—</strong>
+                    </div>
+
+                    <div class="profile-display-field">
+                        <span>Email Address</span>
+                        <strong id="accountEmail">—</strong>
+                    </div>
+
+                    <div class="profile-display-field">
+                        <span>Phone Number</span>
+                        <strong data-display="phone">—</strong>
+                        <input data-field="phone" type="tel" maxlength="20" hidden>
+                    </div>
+
+                    <div class="profile-display-field">
+                        <span>District</span>
+                        <strong data-display="district">—</strong>
+                        <input data-field="district" type="text" maxlength="100" hidden>
+                    </div>
+
+                    <div class="profile-display-field">
+                        <span>Municipality</span>
+                        <strong data-display="municipality">—</strong>
+                        <input data-field="municipality" type="text" maxlength="150" hidden>
+                    </div>
+
+                    <div class="profile-display-field">
+                        <span>City / Tole</span>
+                        <strong data-display="city_tole">—</strong>
+                        <input data-field="city_tole" type="text" maxlength="150" hidden>
+                    </div>
+
+                    <div class="profile-display-field full-width">
+                        <span>Full Address</span>
+                        <strong data-display="address">—</strong>
+                        <input data-field="address" type="text" maxlength="255" hidden>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROFESSIONAL INFORMATION -->
+
+            <section class="profile-section">
+                <div class="profile-section-heading">
+                    <div>
+                        <h2>Professional Information</h2>
+                        <p>Your professional identity and career goals.</p>
+                    </div>
+                </div>
+
+                <div class="profile-display-grid">
+                    <div class="profile-display-field full-width">
+                        <span>Professional Headline</span>
+                        <strong data-display="headline">—</strong>
+                        <input data-field="headline" type="text" maxlength="200" hidden>
+                    </div>
+
+                    <div class="profile-display-field">
+                        <span>Total Experience (Years)</span>
+                        <strong data-display="total_experience_years">—</strong>
+                        <input data-field="total_experience_years" type="number" min="0" max="999.9" step="0.1" hidden>
+                    </div>
+
+                    <div class="profile-display-field">
+                        <span>Employment Experience</span>
+                        <strong data-display="is_fresher">—</strong>
+                        <label class="profile-fresher-editor" hidden>
+                            <input data-field="is_fresher" type="checkbox">
+                            I am a fresher
+                        </label>
+                    </div>
+
+                    <div class="profile-display-field full-width">
+                        <span>Career Objective / Professional Summary</span>
+                        <strong data-display="career_objective" class="multiline-value">—</strong>
+                        <textarea data-field="career_objective" rows="5" hidden></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EDUCATION -->
+
+            <section class="profile-section">
+                <div class="profile-section-heading">
+                    <div>
+                        <h2>Education</h2>
+                        <p>Your academic background and qualifications.</p>
+                    </div>
+                    <button type="button" class="add-record-button" data-add="education" hidden>
+                        + Add Education
+                    </button>
+                </div>
+                <div id="educationRecords" class="profile-record-list"></div>
+            </section>
+
+            <!-- EXPERIENCE -->
+
+            <section class="profile-section">
+                <div class="profile-section-heading">
+                    <div>
+                        <h2>Work Experience</h2>
+                        <p>Your employment history and professional experience.</p>
+                    </div>
+                    <button type="button" class="add-record-button" data-add="experience" hidden>
+                        + Add Experience
+                    </button>
+                </div>
+                <div id="experienceRecords" class="profile-record-list"></div>
+            </section>
+
+                       <!-- SKILLS -->
+
+            <section class="profile-section">
+                <div class="profile-section-heading">
+                    <div>
+                        <h2>Skills</h2>
+                        <p>Select skills from our shared professional skills catalogue.</p>
+                    </div>
+                </div>
+
+                <div id="profileSkillEditor" class="profile-skill-editor" hidden>
+                    <div class="profile-skill-filters">
+                        <input
+                            type="search"
+                            id="skillSearch"
+                            placeholder="Search skills..."
+                            autocomplete="off"
+                        >
+
+                        <select id="skillCategory">
+                            <option value="">All Categories</option>
+                        </select>
+                    </div>
+
+                    <div id="skillResults" class="skill-results">
+                        Loading available skills...
+                    </div>
+
+                    <div class="profile-selected-skills-heading">
+                        <h3>My Selected Skills</h3>
+                        <span id="selectedSkillCount">0 selected</span>
+                    </div>
+
+                    <div id="selectedSkills" class="selected-skills">
+                        <span class="skill-empty">No skills selected yet.</span>
+                    </div>
+                </div>
+
+                <div id="skillsRecords" class="profile-record-list"></div>
+            </section>
+
+            <!-- CERTIFICATIONS -->
+
+            <section class="profile-section">
+                <div class="profile-section-heading">
+                    <div>
+                        <h2>Certifications</h2>
+                        <p>Your professional certifications and credentials.</p>
+                    </div>
+                    <button type="button" class="add-record-button" data-add="certifications" hidden>
+                        + Add Certification
+                    </button>
+                </div>
+                <div id="certificationRecords" class="profile-record-list"></div>
+            </section>
+
+        </div>
+    </main>
+</div>
+
+<!-- RECORD EDITOR -->
+
+<div id="recordModal" class="record-modal" hidden>
+    <div class="record-modal-content" role="dialog" aria-modal="true" aria-labelledby="recordModalTitle">
+        <div class="record-modal-heading">
+            <h2 id="recordModalTitle">Add Record</h2>
+            <button type="button" id="closeRecordModal" aria-label="Close">×</button>
+        </div>
+
+        <form id="recordForm">
+            <div id="recordFormFields" class="record-form-grid"></div>
+
+            <div class="record-modal-actions">
+                <button type="button" id="cancelRecordButton" class="secondary-button">
+                    Cancel
+                </button>
+                <button type="submit" class="primary-button">
+                    Save Record
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="../../js/seeker/sidebar.js"></script>
+<script src="../../js/seeker/profile.js"></script>
+
+</body>
+</html>

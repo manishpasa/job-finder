@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Applicant Details | Nepal Jobs</title>
+
+    <link rel="stylesheet" href="../../css/provider/dashboard.css">
+    <link rel="stylesheet" href="../../css/provider/applicant-details.css">
+    <link rel="stylesheet" href="../../css/common/components.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <div id="providerSidebar"></div>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <button class="menu-toggle" id="menuToggle"
+                aria-label="Toggle navigation">☰</button>
+
+            <div class="breadcrumb">
+                My Jobs <span>/</span> Applicants <span>/</span> Details
+            </div>
+
+            <div class="topbar-right">
+                <div class="user-menu">
+                    <div class="avatar" id="userAvatar">E</div>
+                    <div class="user-details">
+                        <strong id="topUsername">Employer</strong>
+                        <span>Job Provider</span>
+                    </div>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="dashboard-body applicant-details-page">
+
+            <div class="details-heading">
+                <div>
+                    <p class="eyebrow">CANDIDATE MANAGEMENT</p>
+                    <h1>Applicant Details</h1>
+                    <p>Review the candidate's profile and application.</p>
+                </div>
+
+                <button class="back-button" id="backToApplicants">
+                    ← Back to Applicants
+                </button>
+            </div>
+
+            <div id="detailsMessage" class="details-message">
+                Loading applicant details...
+            </div>
+
+            <div id="applicantDetailsContent" hidden>
+
+                <!-- APPLICANT HEADER -->
+                <section class="candidate-header">
+
+                    <div class="candidate-identity">
+
+                        <div class="candidate-avatar" id="candidateAvatar">
+                            A
+                        </div>
+
+                        <div>
+                            <h2 id="candidateName">Applicant Name</h2>
+                            <p id="candidateHeadline">Professional headline</p>
+                            <span id="candidateLocation">Location</span>
+                        </div>
+
+                    </div>
+
+                    <div class="candidate-status-area">
+                        <span id="applicationStatus" class="application-status pending">
+                            Pending
+                        </span>
+                        <p id="applicationDate">Applied date</p>
+                    </div>
+
+                </section>
+
+                <!-- ACTIONS -->
+                <section class="candidate-actions">
+
+                    <div>
+                        <h3>Application Decision</h3>
+                        <p>Update this candidate's application status.</p>
+                    </div>
+
+                    <div class="candidate-action-buttons">
+
+                        <button id="shortlistButton" class="action-button shortlist">
+                            Shortlist
+                        </button>
+
+                        <button id="rejectButton" class="action-button reject">
+                            Reject
+                        </button>
+
+                        <button id="hireButton" class="action-button hire">
+                            Hire
+                        </button>
+
+                    </div>
+
+                </section>
+
+                <!-- PERSONAL INFORMATION -->
+                <section class="details-section">
+
+                    <div class="section-heading">
+                        <h2>Personal Information</h2>
+                    </div>
+
+                    <div class="information-grid" id="personalInformation"></div>
+
+                </section>
+
+                <!-- CONTACT INFORMATION -->
+                <section class="details-section">
+
+                    <div class="section-heading">
+                        <h2>Contact Information</h2>
+                    </div>
+
+                    <div class="information-grid" id="contactInformation"></div>
+
+                </section>
+
+                <!-- CAREER OBJECTIVE -->
+                <section class="details-section" id="objectiveSection">
+
+                    <div class="section-heading">
+                        <h2>Career Objective</h2>
+                    </div>
+
+                    <p class="long-text" id="careerObjective"></p>
+
+                </section>
+
+                <!-- EDUCATION -->
+                <section class="details-section">
+
+                    <div class="section-heading">
+                        <h2>Education</h2>
+                    </div>
+
+                    <div id="educationList" class="record-list"></div>
+
+                </section>
+
+                <!-- EXPERIENCE -->
+                <section class="details-section">
+
+                    <div class="section-heading">
+                        <h2>Work Experience</h2>
+                    </div>
+
+                    <div id="experienceList" class="record-list"></div>
+
+                </section>
+
+                <!-- SKILLS -->
+                <section class="details-section">
+
+                    <div class="section-heading">
+                        <h2>Professional Skills</h2>
+                    </div>
+
+                    <div id="skillsList" class="candidate-skills"></div>
+
+                </section>
+
+                <!-- CERTIFICATIONS -->
+                <section class="details-section">
+
+                    <div class="section-heading">
+                        <h2>Certifications</h2>
+                    </div>
+
+                    <div id="certificationList" class="record-list"></div>
+
+                </section>
+
+                <!-- APPLICATION -->
+                <section class="details-section">
+
+                    <div class="section-heading">
+                        <h2>Application Information</h2>
+                    </div>
+
+                    <div class="application-information">
+
+                        <p><strong>Position:</strong>
+                            <span id="appliedJobTitle"></span>
+                        </p>
+
+                        <p><strong>Company:</strong>
+                            <span id="appliedCompany"></span>
+                        </p>
+
+                        <div>
+                            <strong>Cover Letter</strong>
+                            <p id="coverLetter" class="long-text"></p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+            <footer class="dashboard-footer">
+                <p>© 2026 Nepal Jobs. All rights reserved.</p>
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="../../js/provider/sidebar.js"></script>
+<script src="../../js/provider/applicant-details.js"></script>
+
+</body>
+</html>

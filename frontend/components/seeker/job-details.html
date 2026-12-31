@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Details | Nepal Jobs</title>
+
+    <link rel="stylesheet" href="../../css/seeker/dashboard.css">
+    <link rel="stylesheet" href="../../css/seeker/job-details.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <div id="seekerSidebar"></div>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle">☰</button>
+
+            <div class="breadcrumb">
+                <span>Job Seeker</span>
+                <span>/</span>
+                <a href="find-jobs.html">Find Jobs</a>
+                <span>/</span>
+                <strong>Job Details</strong>
+            </div>
+
+            <div class="topbar-user">
+                <span id="topUsername"></span>
+                <div class="user-avatar" id="userAvatar"></div>
+            </div>
+        </header>
+
+        <div class="dashboard-body">
+
+            <a href="find-jobs.html" class="back-link">
+                ← Back to Find Jobs
+            </a>
+
+            <div id="jobDetailsContainer">
+                <div class="details-loading">
+                    Loading job details...
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+</div>
+
+<script src="../../js/seeker/sidebar.js"></script>
+<script src="../../js/seeker/job-details.js"></script>
+
+</body>
+</html>

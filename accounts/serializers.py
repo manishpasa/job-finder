@@ -19,6 +19,56 @@ from cv_builder.models import (
 )
 
 User = get_user_model()
+# --------------------------------------------------
+# PERSON NAME VALIDATION
+# Supports Unicode names, including Nepali.
+# --------------------------------------------------
+
+def validate_person_name(value):
+    import unicodedata
+
+    value = value.strip()
+
+    if not value:
+        return value
+
+    allowed_separators = {" ", "-", "'", "’"}
+
+    has_letter = False
+
+    for character in value:
+        category = unicodedata.category(character)
+
+        if category.startswith("L"):
+            has_letter = True
+
+        elif category.startswith("M"):
+            continue
+
+        elif character in allowed_separators:
+            continue
+
+        else:
+            raise serializers.ValidationError(
+                "Names cannot contain numbers or special characters."
+            )
+
+    if not has_letter:
+        raise serializers.ValidationError(
+            "Please enter a valid name."
+        )
+
+    return value
+class PersonNameValidationMixin:
+
+    def validate_first_name(self, value):
+        return validate_person_name(value)
+
+    def validate_middle_name(self, value):
+        return validate_person_name(value)
+
+    def validate_last_name(self, value):
+        return validate_person_name(value)
 
 
 # --------------------------------------------------
@@ -62,7 +112,7 @@ class RegisterSerializer(serializers.ModelSerializer):
 # EXISTING PROFILE SERIALIZERS
 # --------------------------------------------------
 
-class JobSeekerProfileSerializer(serializers.ModelSerializer):
+class JobSeekerProfileSerializer(PersonNameValidationMixin, serializers.ModelSerializer):
     class Meta:
         model = JobSeekerProfile
         fields = [
@@ -124,7 +174,7 @@ class RegistrationAccountSerializer(serializers.Serializer):
         return value
 
 
-class RegistrationPersonalSerializer(serializers.Serializer):
+class RegistrationPersonalSerializer(PersonNameValidationMixin, serializers.Serializer):
     first_name = serializers.CharField(max_length=100)
     middle_name = serializers.CharField(
         max_length=100,

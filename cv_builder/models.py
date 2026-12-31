@@ -55,6 +55,24 @@ class WorkExperience(models.Model):
     def __str__(self):
         return f"{self.job_title} at {self.company}"
 
+class SkillCatalogue(models.Model):
+    name = models.CharField(max_length=100, unique=True)
+    normalized_name = models.CharField(
+        max_length=100,
+        unique=True
+    )
+    category = models.CharField(
+        max_length=50,
+        blank=True
+    )
+
+    def save(self, *args, **kwargs):
+        self.name = self.name.strip()
+        self.normalized_name = self.name.casefold()
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return self.name
 
 class Skill(models.Model):
     cv_profile = models.ForeignKey(
@@ -62,7 +80,13 @@ class Skill(models.Model):
         on_delete=models.CASCADE,
         related_name="skills"
     )
-
+    catalogue_skill = models.ForeignKey(
+    SkillCatalogue,
+    on_delete=models.SET_NULL,
+    null=True,
+    blank=True,
+    related_name="cv_skills"
+    )
     name = models.CharField(max_length=100)
     proficiency = models.CharField(max_length=50, blank=True)
 

@@ -424,7 +424,7 @@ button {
 
 .stats-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 18px;
     margin-bottom: 27px;
 }
@@ -700,4 +700,279 @@ button {
         height: 34px;
     }
 
+}
+
+/* =========================================
+   RECOMMENDED JOB CARDS
+========================================= */
+
+.recommended-card {
+    min-width: 0;
+}
+
+.recommended-job-card {
+    padding: 18px 0;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.recommended-job-card:last-child {
+    border-bottom: none;
+}
+
+.recommended-job-header {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.job-company-icon {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #edf3ff;
+    color: #315ECA;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.job-main-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.job-main-info h3 {
+    margin: 0 0 5px;
+    color: #172B4D;
+    font-size: 15px;
+    font-weight: 650;
+}
+
+.job-main-info p {
+    margin: 0;
+    color: #7b8495;
+    font-size: 13px;
+}
+
+.job-match {
+    min-width: 58px;
+    text-align: center;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: #eaf7ef;
+}
+
+.job-match strong {
+    display: block;
+    color: #16834a;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.job-match span {
+    color: #548267;
+    font-size: 10px;
+}
+
+.job-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 15px 0 12px 59px;
+    color: #737e90;
+    font-size: 12px;
+}
+
+.job-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 0 0 14px 59px;
+}
+
+.job-skill-tag {
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: #f1f4f9;
+    color: #526078;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.recommended-job-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-left: 59px;
+}
+
+.match-label {
+    color: #929baa;
+    font-size: 11px;
+}
+
+.view-job-btn {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 7px;
+    background: #315ECA;
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.view-job-btn:hover {
+    background: #244ba8;
+}
+
+@media (max-width: 600px) {
+    .recommended-job-header {
+        align-items: flex-start;
+    }
+
+    .job-meta,
+    .job-skills,
+    .recommended-job-footer {
+        margin-left: 0;
+    }
+
+    .recommended-job-footer {
+        align-items: flex-start;
+    }
+}
+/* =========================================
+   RECENT APPLICATIONS - REDESIGNED
+========================================= */
+
+#recentApplications {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.recent-application-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    background: #ffffff;
+    border: 1px solid #edf0f5;
+    border-radius: 10px;
+    transition: all 0.2s ease;
+}
+
+.recent-application-card:hover {
+    border-color: #d8e2f5;
+    box-shadow: 0 4px 12px rgba(23, 43, 77, 0.05);
+    transform: translateY(-2px);
+}
+
+.recent-application-icon {
+    width: 45px;
+    height: 45px;
+    min-width: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #edf3ff;
+    color: #315ECA;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.recent-application-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.recent-application-info h3 {
+    margin: 0 0 5px;
+    color: #172B4D;
+    font-size: 14px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.recent-application-company {
+    margin: 0 0 7px;
+    color: #788499;
+    font-size: 12px;
+}
+
+.recent-application-date {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    color: #9aa3b2;
+    font-size: 11px;
+}
+
+.recent-application-date span {
+    color: #a0a8b5;
+}
+
+.application-status {
+    flex-shrink: 0;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: capitalize;
+    white-space: nowrap;
+}
+
+.application-status.pending {
+    background: #fff5df;
+    color: #b7791f;
+}
+
+.application-status.shortlisted {
+    background: #e9f8ef;
+    color: #218653;
+}
+
+.application-status.rejected {
+    background: #fff0f0;
+    color: #d04444;
+}
+
+.application-status.hired {
+    background: #e9f1ff;
+    color: #315ECA;
+}
+
+.browse-jobs-link {
+    display: inline-block;
+    margin-top: 15px;
+    color: #315ECA;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.browse-jobs-link:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    .recent-application-card {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        padding: 13px;
+    }
+
+    .recent-application-info {
+        width: calc(100% - 60px);
+    }
+
+    .application-status {
+        margin-left: 59px;
+    }
 }

@@ -730,7 +730,32 @@
         flex-direction: column;
     }
 }
+/* =========================================
+   NAME VALIDATION ERRORS
+========================================= */
 
+.name-error {
+    display: block;
+    color: #dc3545;
+    font-size: 12px;
+    font-weight: 500;
+    margin-top: 6px;
+    min-height: 0;
+}
+
+.name-error:not(:empty) {
+    margin-bottom: 4px;
+}
+
+.input-error {
+    border: 1px solid #dc3545 !important;
+    outline: none !important;
+}
+
+.input-error:focus {
+    border-color: #dc3545 !important;
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.1) !important;
+}
     </style>
 </head>
 
@@ -957,19 +982,22 @@
         <div class="seeker-grid">
 
             <div class="seeker-group">
-                <label for="firstName">First Name <span class="required">*</span></label>
-                <input type="text" id="firstName" placeholder="Input field">
-            </div>
+    <label for="firstName">First Name <span class="required">*</span></label>
+    <input type="text" id="firstName" placeholder="Enter first name">
+    <small class="name-error" id="firstNameError"></small>
+</div>
 
-            <div class="seeker-group">
-                <label for="middleName">Middle Name</label>
-                <input type="text" id="middleName" placeholder="Input field">
-            </div>
+<div class="seeker-group">
+    <label for="middleName">Middle Name</label>
+    <input type="text" id="middleName" placeholder="Enter middle name">
+    <small class="name-error" id="middleNameError"></small>
+</div>
 
-            <div class="seeker-group">
-                <label for="lastName">Last Name <span class="required">*</span></label>
-                <input type="text" id="lastName" placeholder="Input field">
-            </div>
+<div class="seeker-group">
+    <label for="lastName">Last Name <span class="required">*</span></label>
+    <input type="text" id="lastName" placeholder="Enter last name">
+    <small class="name-error" id="lastNameError"></small>
+</div>
 
             <div class="seeker-group">
                 <label for="district">Current District <span class="required">*</span></label>

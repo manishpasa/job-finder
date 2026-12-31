@@ -63,11 +63,11 @@ async function login(event) {
        // Redirect users according to their role
         if (data.role === "JOB_SEEKER") {
 
-    window.location.href = "pages/seeker/dashboard.html";
+    window.location.href = "components/seeker/dashboard.html";
 
 } else if (data.role === "JOB_PROVIDER") {
 
-    window.location.href = "pages/provider/dashboard.html";
+    window.location.href = "components/provider/dashboard.html";
 
 } else {
 

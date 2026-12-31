@@ -9,6 +9,7 @@ from .views import (
     WorkExperienceDetailAPIView,
     SkillListCreateAPIView,
     SkillDetailAPIView,
+    SkillCatalogueListAPIView,
     CertificationListCreateAPIView,
     CertificationDetailAPIView,
 )
@@ -32,4 +33,10 @@ urlpatterns = [
     # Certifications
     path("certifications/", CertificationListCreateAPIView.as_view(), name="certification-list-create"),
     path("certifications/<int:pk>/", CertificationDetailAPIView.as_view(), name="certification-detail"),
+    # Shared Skill Catalogue
+    path(
+    "skill-catalogue/",
+    SkillCatalogueListAPIView.as_view(),
+    name="skill-catalogue",
+),
 ]

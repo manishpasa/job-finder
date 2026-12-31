@@ -7,6 +7,7 @@ from .models import (
     Education,
     WorkExperience,
     Skill,
+    SkillCatalogue,
     Certification,
 )
 
@@ -15,9 +16,9 @@ from .serializers import (
     EducationSerializer,
     WorkExperienceSerializer,
     SkillSerializer,
+    SkillCatalogueSerializer,
     CertificationSerializer,
 )
-
 
 class CVProfileAPIView(generics.RetrieveUpdateAPIView):
     serializer_class = CVProfileSerializer
@@ -163,3 +164,22 @@ class CertificationDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
         return Certification.objects.filter(
             cv_profile__user=self.request.user
         )
+# SKILL CATALOGUE
+
+class SkillCatalogueListAPIView(generics.ListAPIView):
+    serializer_class = SkillCatalogueSerializer
+    permission_classes = [IsAuthenticated]
+
+    def get_queryset(self):
+        queryset = SkillCatalogue.objects.all().order_by("category", "name")
+
+        search = self.request.query_params.get("search")
+        category = self.request.query_params.get("category")
+
+        if search:
+            queryset = queryset.filter(name__icontains=search)
+
+        if category:
+            queryset = queryset.filter(category__iexact=category)
+
+        return queryset

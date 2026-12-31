@@ -5,6 +5,7 @@ from .models import (
     Education,
     WorkExperience,
     Skill,
+    SkillCatalogue,
     Certification,
 )
 
@@ -101,13 +102,22 @@ class WorkExperienceSerializer(serializers.ModelSerializer):
 
         return data
 
-
 class SkillSerializer(serializers.ModelSerializer):
+    catalogue_skill = serializers.PrimaryKeyRelatedField(
+        queryset=SkillCatalogue.objects.all(),
+        required=False,
+        allow_null=True
+    )
+
     class Meta:
         model = Skill
-        fields = ["id", "name", "proficiency"]
+        fields = [
+            "id",
+            "name",
+            "proficiency",
+            "catalogue_skill",
+        ]
         read_only_fields = ["id"]
-
 
 class CertificationSerializer(serializers.ModelSerializer):
     class Meta:
@@ -139,3 +149,8 @@ class CertificationSerializer(serializers.ModelSerializer):
             )
 
         return data
+class SkillCatalogueSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = SkillCatalogue
+        fields = ["id", "name", "category"]
+        read_only_fields = ["id", "name", "category"]

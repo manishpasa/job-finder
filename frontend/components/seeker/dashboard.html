@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Job Seeker Dashboard | Nepal Job Recommender</title>
+
+    <link rel="stylesheet" href="../../css/seeker/dashboard.css">
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+        <!-- SHARED SEEKER SIDEBAR -->
+<div id="seekerSidebar"></div>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+
+                <button class="menu-toggle" id="menuToggle">
+                    ☰
+                </button>
+
+                <div class="breadcrumb">
+                    Dashboard <span>/</span> Overview
+                </div>
+
+                <div class="topbar-right">
+
+
+                    <div class="user-menu">
+                        <div class="avatar" id="userAvatar">U</div>
+                        <a href="profile.html" class="profile-link">
+                        <div class="user-details">
+                            <strong id="topUsername">Job Seeker</strong>
+                            <span>Job Seeker</span>
+                        </div></a>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- DASHBOARD BODY -->
+            <section class="dashboard-body">
+
+                <div class="welcome-section">
+
+                    <div>
+                        <p class="eyebrow">YOUR CAREER STARTS HERE</p>
+
+                        <h1>Welcome back, <span id="welcomeUsername">there</span>!</h1>
+
+                        <p>
+                            Discover opportunities, track your applications,
+                            and take the next step in your career.
+                        </p>
+                    </div>
+
+                    <a href="find-jobs.html" class="primary-button">
+    + Explore Jobs
+</a>
+
+                </div>
+
+
+                <!-- STATISTICS -->
+
+<section class="stats-grid">
+
+    <article class="stat-card">
+        <div class="stat-top">
+            <span>Total Applications</span>
+            <span class="stat-icon blue">▤</span>
+        </div>
+        <h2 id="totalApplications">—</h2>
+        <p>Jobs you've applied for</p>
+    </article>
+
+    <article class="stat-card">
+        <div class="stat-top">
+            <span>Under Review</span>
+            <span class="stat-icon orange">◷</span>
+        </div>
+        <h2 id="pendingApplications">—</h2>
+        <p>Waiting for employer decisions</p>
+    </article>
+
+    <article class="stat-card">
+        <div class="stat-top">
+            <span>Shortlisted</span>
+            <span class="stat-icon green">✓</span>
+        </div>
+        <h2 id="shortlistedApplications">—</h2>
+        <p>Selected for further consideration</p>
+    </article>
+
+
+</section>
+
+
+
+                <!-- LOWER CONTENT -->
+
+<section class="content-grid">
+
+    <!-- RECOMMENDED JOBS -->
+    <div class="content-card recommended-card">
+
+        <div class="section-heading">
+            <div>
+                <h2>Recommended Jobs</h2>
+                <p>Ranked by how well your profile matches</p>
+            </div>
+
+            <a href="recommended-jobs.html">View all →</a>
+        </div>
+
+        <div id="dashboardRecommendations">
+            <div class="empty-state">
+                <div class="empty-icon">✧</div>
+                <h3>Loading recommendations...</h3>
+                <p>Finding opportunities that match your profile.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- RECENT APPLICATIONS -->
+    <div class="content-card activity-card">
+
+        <div class="section-heading">
+            <div>
+                <h2>Recent Applications</h2>
+                <p>Track your latest applications</p>
+            </div>
+
+            <a href="applications.html">View all →</a>
+        </div>
+
+        <div id="recentApplications">
+            <div class="empty-state compact">
+                <div class="empty-icon">◷</div>
+                <h3>Loading applications...</h3>
+                <p>Your recent applications will appear here.</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+                <!-- FOOTER -->
+                <footer class="dashboard-footer">
+                    <p>© 2026 Nepal Job Recommender. All rights reserved.</p>
+                </footer>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="../../js/seeker/dashboard.js"></script>
+    <script src="../../js/seeker/sidebar.js"></script>
+</body>
+</html>

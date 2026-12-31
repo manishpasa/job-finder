@@ -15,63 +15,7 @@
 
 <div class="dashboard-layout">
 
-    <aside class="sidebar" id="sidebar">
-
-        <div class="brand">
-            <div class="brand-icon">N</div>
-            <div>
-                <h2>Nepal Jobs</h2>
-                <span>Employer Workspace</span>
-            </div>
-        </div>
-
-        <div class="sidebar-label">RECRUITMENT</div>
-
-        <nav class="sidebar-nav">
-            <a href="dashboard.html" class="nav-link">
-                <span>▦</span> Overview
-            </a>
-
-            <a href="post-job.html" class="nav-link">
-                <span>＋</span> Post a Job
-            </a>
-
-            <a href="my-jobs.html" class="nav-link active">
-                <span>▤</span> My Job Posts
-            </a>
-
-            <a href="applicants.html" class="nav-link">
-                <span>♙</span> Applicants
-            </a>
-
-            <a href="shortlisted.html" class="nav-link">
-                <span>☆</span> Shortlisted
-            </a>
-
-            <div class="sidebar-label">COMPANY ACCOUNT</div>
-
-            <a href="company-profile.html" class="nav-link">
-                <span>▣</span> Company Profile
-            </a>
-
-            <a href="settings.html" class="nav-link">
-                <span>⚙</span> Settings
-            </a>
-        </nav>
-
-        <div class="sidebar-bottom">
-            <div class="help-card">
-                <h4>Need assistance?</h4>
-                <p>We're here to help you find the right talent.</p>
-                <a href="#">Get Support →</a>
-            </div>
-
-            <button class="logout-btn" id="logoutButton">
-                ↪ Log Out
-            </button>
-        </div>
-
-    </aside>
+    <div id="providerSidebar"></div>
 
 
     <main class="main-content">
@@ -115,22 +59,27 @@
 
             <div class="job-statistics">
 
-                <div class="job-stat-card">
-                    <span>Total Jobs</span>
-                    <h2 id="totalJobs">0</h2>
-                </div>
+    <div class="job-stat-card">
+        <span>Total Jobs</span>
+        <h2 id="totalJobs">0</h2>
+    </div>
 
-                <div class="job-stat-card">
-                    <span>Active Jobs</span>
-                    <h2 id="activeJobs">0</h2>
-                </div>
+    <div class="job-stat-card">
+        <span>Active Jobs</span>
+        <h2 id="activeJobs">0</h2>
+    </div>
 
-                <div class="job-stat-card">
-                    <span>Inactive Jobs</span>
-                    <h2 id="inactiveJobs">0</h2>
-                </div>
+    <div class="job-stat-card">
+        <span>Inactive Jobs</span>
+        <h2 id="inactiveJobs">0</h2>
+    </div>
 
-            </div>
+    <div class="job-stat-card">
+        <span>Expired Jobs</span>
+        <h2 id="expiredJobs">0</h2>
+    </div>
+
+</div>
 
 
             <div class="jobs-container">
@@ -151,10 +100,11 @@
                         >
 
                         <select id="statusFilter">
-                            <option value="ALL">All Jobs</option>
-                            <option value="ACTIVE">Active</option>
-                            <option value="INACTIVE">Inactive</option>
-                        </select>
+    <option value="ALL">All Jobs</option>
+    <option value="ACTIVE">Active</option>
+    <option value="INACTIVE">Inactive</option>
+    <option value="EXPIRED">Expired</option>
+</select>
 
                     </div>
 
@@ -185,6 +135,8 @@
 </div>
 
 <script src="../../js/provider/my-jobs.js"></script>
+
+<script src="../../js/provider/sidebar.js"></script>
 
 </body>
 </html>

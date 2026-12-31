@@ -244,16 +244,68 @@ function saveCompanyAndContinue() {
     prepareReview();
     goToScreen("reviewScreen");
 }
+// ==========================================
+// NAME VALIDATION
+// ==========================================
 
+function validateRegistrationName(fieldId, errorId) {
+    const input = element(fieldId);
+    const error = element(errorId);
+
+    const value = input.value.trim();
+
+    // Support Unicode letters, combining marks and normal name separators.
+    const validName = /^[\p{L}\p{M}]+(?:[ '\u2019-][\p{L}\p{M}]+)*$/u;
+
+    if (!value) {
+        error.textContent = "This name is required.";
+        input.classList.add("input-error");
+        return false;
+    }
+
+    if (!validName.test(value)) {
+        error.textContent = "Enter a valid name without numbers or special characters.";
+        input.classList.add("input-error");
+        return false;
+    }
+
+    error.textContent = "";
+    input.classList.remove("input-error");
+    return true;
+}
+
+function clearRegistrationNameError(fieldId, errorId) {
+    const input = element(fieldId);
+    const error = element(errorId);
+
+    error.textContent = "";
+    input.classList.remove("input-error");
+}
 
 // ==========================================
 // STEP 2B: PERSONAL INFORMATION
 // ==========================================
-
 function savePersonalAndContinue() {
-    const firstName = getValue("firstName");
-    const middleName = getValue("middleName");
-    const lastName = getValue("lastName");
+
+    const firstName = getValue("firstName").trim();
+    const middleName = getValue("middleName").trim();
+    const lastName = getValue("lastName").trim();
+
+    // Validate names
+    const firstNameValid = validateRegistrationName(
+        "firstName", "firstNameError"
+    );
+
+    const middleNameValid = !middleName ||
+        validateRegistrationName("middleName", "middleNameError");
+
+    const lastNameValid = validateRegistrationName(
+        "lastName", "lastNameError"
+    );
+
+    if (!firstNameValid || !middleNameValid || !lastNameValid) {
+        return;
+    }
 
     const personal = {
         first_name: firstName,
@@ -285,8 +337,6 @@ function savePersonalAndContinue() {
     registrationData.personal = personal;
     goToScreen("educationScreen");
 }
-
-
 // ==========================================
 // STEP 3: EDUCATION
 // ==========================================
@@ -876,7 +926,41 @@ document.querySelectorAll(".toggle-password").forEach(button => {
     });
 });
 
+// ==========================================
+// LIVE NAME VALIDATION
+// ==========================================
 
+[
+    ["firstName", "firstNameError", true],
+    ["middleName", "middleNameError", false],
+    ["lastName", "lastNameError", true]
+].forEach(([fieldId, errorId, required]) => {
+
+    element(fieldId).addEventListener("input", function() {
+
+        const value = this.value.trim();
+
+        if (!value && !required) {
+            clearRegistrationNameError(fieldId, errorId);
+            return;
+        }
+
+        validateRegistrationName(fieldId, errorId);
+    });
+
+    element(fieldId).addEventListener("blur", function() {
+
+        const value = this.value.trim();
+
+        if (!value && !required) {
+            clearRegistrationNameError(fieldId, errorId);
+            return;
+        }
+
+        validateRegistrationName(fieldId, errorId);
+    });
+
+});
 // ==========================================
 // INITIAL STATE
 // ==========================================

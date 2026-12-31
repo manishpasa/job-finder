@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recommended Jobs | Nepal Jobs</title>
+
+    <link rel="stylesheet" href="../../css/seeker/dashboard.css">
+    <link rel="stylesheet" href="../../css/seeker/recommended-jobs.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <div id="seekerSidebar"></div>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle">☰</button>
+
+            <div class="breadcrumb">
+                <span>Job Seeker</span>
+                <span>/</span>
+                <strong>Recommended Jobs</strong>
+            </div>
+
+            <div class="topbar-user">
+                <span id="topUsername"></span>
+                <div class="user-avatar" id="userAvatar"></div>
+            </div>
+        </header>
+
+        <div class="dashboard-body">
+
+            <section class="recommended-heading">
+                <div>
+                    <h1>Jobs Picked for You</h1>
+                    <p>
+                        Discover opportunities ranked according to your skills,
+                        experience and professional profile.
+                    </p>
+                </div>
+
+                <div class="recommendation-count">
+                    <strong id="totalRecommendations">0</strong>
+                    <span>Matching Jobs</span>
+                </div>
+            </section>
+
+            <section class="recommendation-summary">
+                <div>
+                    <span class="summary-icon">✦</span>
+                    <div>
+                        <h3>Personalized Recommendations</h3>
+                        <p>
+                            Your job matches are calculated using your skills,
+                            experience and profile information.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="recommended-results">
+
+                <div class="recommended-results-heading">
+                    <div>
+                        <h2>Your Job Matches</h2>
+                        <p id="recommendationMessage">
+                            Finding opportunities that match your profile...
+                        </p>
+                    </div>
+
+                    <select id="sortRecommendations">
+                        <option value="match">Highest Match</option>
+                        <option value="newest">Newest First</option>
+                    </select>
+                </div>
+
+                <div id="recommendedJobsContainer">
+                    <div class="recommendations-loading">
+                        Loading recommendations...
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+</div>
+
+<script src="../../js/seeker/sidebar.js"></script>
+<script src="../../js/seeker/recommended-jobs.js"></script>
+
+</body>
+</html>

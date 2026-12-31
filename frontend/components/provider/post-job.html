@@ -16,63 +16,7 @@
 <div class="dashboard-layout">
 
     <!-- SIDEBAR -->
-    <aside class="sidebar" id="sidebar">
-
-        <div class="brand">
-            <div class="brand-icon">N</div>
-            <div>
-                <h2>Nepal Jobs</h2>
-                <span>Employer Workspace</span>
-            </div>
-        </div>
-
-        <div class="sidebar-label">RECRUITMENT</div>
-
-        <nav class="sidebar-nav">
-            <a href="dashboard.html" class="nav-link">
-                <span>▦</span> Overview
-            </a>
-
-            <a href="post-job.html" class="nav-link active">
-                <span>＋</span> Post a Job
-            </a>
-
-            <a href="my-jobs.html" class="nav-link">
-                <span>▤</span> My Job Posts
-            </a>
-
-            <a href="applicants.html" class="nav-link">
-                <span>♙</span> Applicants
-            </a>
-
-            <a href="shortlisted.html" class="nav-link">
-                <span>☆</span> Shortlisted
-            </a>
-
-            <div class="sidebar-label">COMPANY ACCOUNT</div>
-
-            <a href="company-profile.html" class="nav-link">
-                <span>▣</span> Company Profile
-            </a>
-
-            <a href="settings.html" class="nav-link">
-                <span>⚙</span> Settings
-            </a>
-        </nav>
-
-        <div class="sidebar-bottom">
-            <div class="help-card">
-                <h4>Need assistance?</h4>
-                <p>We're here to help you find the right talent.</p>
-                <a href="#">Get Support →</a>
-            </div>
-
-            <button class="logout-btn" id="logoutButton">
-                ↪ Log Out
-            </button>
-        </div>
-
-    </aside>
+    <div id="providerSidebar"></div>
 
 
     <!-- MAIN CONTENT -->
@@ -207,18 +151,66 @@
                             ></textarea>
                         </div>
 
-                        <div class="form-group">
-                            <label for="requiredSkills">Required Skills</label>
 
-                            <textarea
-                                id="requiredSkills"
-                                name="required_skills"
-                                rows="4"
-                                placeholder="e.g. HTML, CSS, JavaScript, React, communication skills..."
-                            ></textarea>
+<div class="form-group full-width">
+    <label for="skillSearch">Required Skills</label>
 
-                            <small>Separate skills with commas for easier searching.</small>
-                        </div>
+    <div class="skill-selector">
+
+        <!-- SEARCH AND CATEGORY FILTER -->
+        <div class="skill-search-row">
+
+            <input
+                type="search"
+                id="skillSearch"
+                placeholder="Search skills (e.g. Python, Excel, Communication...)"
+                autocomplete="off"
+            >
+
+            <select id="skillCategory">
+                <option value="">All Categories</option>
+            </select>
+
+        </div>
+
+        <!-- SEARCH RESULTS -->
+        <div
+            id="skillResults"
+            class="skill-results"
+            role="listbox"
+            aria-label="Available skills"
+        >
+            <p class="skill-placeholder">
+                Loading available skills...
+            </p>
+        </div>
+
+        <!-- SELECTED SKILLS -->
+        <div class="selected-skills-section">
+
+            <div class="selected-skills-heading">
+                <strong>Selected Skills</strong>
+                <span id="selectedSkillCount">0 selected</span>
+            </div>
+
+            <div
+                id="selectedSkills"
+                class="selected-skills"
+            >
+                <span class="skill-empty">
+                    No skills selected yet.
+                </span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <small>
+        Search the skill catalogue and select all skills required for this position.
+    </small>
+</div>
+
 
                     </section>
 
@@ -373,5 +365,6 @@
 </div>
 <script src="../../js/provider/post-job.js"></script>
 
+<script src="../../js/provider/sidebar.js"></script>
 </body>
 </html>

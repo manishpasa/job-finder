@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Applications | Nepal Jobs</title>
+
+    <link rel="stylesheet" href="../../css/seeker/dashboard.css">
+    <link rel="stylesheet" href="../../css/seeker/applications.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <div id="seekerSidebar"></div>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle">☰</button>
+
+            <div class="breadcrumb">
+                <span>Job Seeker</span>
+                <span>/</span>
+                <strong>My Applications</strong>
+            </div>
+
+            <div class="topbar-user">
+                <span id="topUsername"></span>
+                <div class="user-avatar" id="userAvatar"></div>
+            </div>
+        </header>
+
+        <div class="dashboard-body">
+
+            <section class="applications-heading">
+                <div>
+                    <h1>My Applications</h1>
+                    <p>Track your job applications and stay updated on their progress.</p>
+                </div>
+
+                <div class="applications-total">
+                    <strong id="totalApplications">0</strong>
+                    <span>Total Applications</span>
+                </div>
+            </section>
+
+            <section class="application-stats">
+
+                <div class="application-stat-card">
+                    <span class="stat-label">Pending</span>
+                    <strong id="pendingCount">0</strong>
+                    <span class="stat-description">Awaiting review</span>
+                </div>
+
+                <div class="application-stat-card">
+                    <span class="stat-label">Shortlisted</span>
+                    <strong id="shortlistedCount">0</strong>
+                    <span class="stat-description">Under consideration</span>
+                </div>
+
+                <div class="application-stat-card">
+                    <span class="stat-label">Rejected</span>
+                    <strong id="rejectedCount">0</strong>
+                    <span class="stat-description">Not selected</span>
+                </div>
+
+                <div class="application-stat-card">
+                    <span class="stat-label">Hired</span>
+                    <strong id="hiredCount">0</strong>
+                    <span class="stat-description">Successfully hired</span>
+                </div>
+
+            </section>
+
+            <section class="applications-panel">
+
+                <div class="applications-toolbar">
+
+                    <div>
+                        <h2>Application History</h2>
+                        <p id="applicationResultsMessage">
+                            Your submitted applications.
+                        </p>
+                    </div>
+
+                    <div class="application-filters">
+
+                        <input
+                            type="text"
+                            id="applicationSearch"
+                            placeholder="Search jobs or companies..."
+                        >
+
+                        <select id="statusFilter">
+                            <option value="ALL">All Statuses</option>
+                            <option value="PENDING">Pending</option>
+                            <option value="SHORTLISTED">Shortlisted</option>
+                            <option value="REJECTED">Rejected</option>
+                            <option value="HIRED">Hired</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div id="applicationsContainer">
+                    <div class="applications-loading">
+                        Loading your applications...
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+</div>
+
+<script src="../../js/seeker/sidebar.js"></script>
+<script src="../../js/seeker/applications.js"></script>
+
+</body>
+</html>

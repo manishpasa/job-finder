@@ -1,13 +1,14 @@
 
 const API_URL = "http://127.0.0.1:8000";
 
+// ==========================================
+// AUTHENTICATION
+// ==========================================
+
 const token = localStorage.getItem("token");
 const username = localStorage.getItem("username");
 const role = localStorage.getItem("role");
 
-const userId = localStorage.setItem("user_id", data.user_id);
-
-// Authentication
 if (!token || !username || role !== "JOB_PROVIDER") {
     localStorage.removeItem("token");
     localStorage.removeItem("username");
@@ -17,32 +18,41 @@ if (!token || !username || role !== "JOB_PROVIDER") {
     window.location.href = "../../index.html";
 }
 
-// DOM elements
+// ==========================================
+// DOM ELEMENTS
+// ==========================================
+
 const welcomeUsername = document.getElementById("welcomeUsername");
 const topUsername = document.getElementById("topUsername");
 const userAvatar = document.getElementById("userAvatar");
 
 const totalJobs = document.getElementById("totalJobs");
-const activeJobs = document.getElementById("activeJobs");
-const inactiveJobs = document.getElementById("inactiveJobs");
 const totalApplicants = document.getElementById("totalApplicants");
-const shortlistedCandidates = document.getElementById("shortlistedCandidates");
+const unreviewedApplicants = document.getElementById("unreviewedApplicants");
 
 const recentJobs = document.getElementById("recentJobs");
 const recentApplicants = document.getElementById("recentApplicants");
 
-const companyProfileTitle = document.getElementById("companyProfileTitle");
-const companyProfileDescription = document.getElementById("companyProfileDescription");
+// ==========================================
+// USER INFORMATION
+// ==========================================
 
-// User information
-if (welcomeUsername) welcomeUsername.textContent = username;
-if (topUsername) topUsername.textContent = username;
+if (welcomeUsername) {
+    welcomeUsername.textContent = username;
+}
+
+if (topUsername) {
+    topUsername.textContent = username;
+}
 
 if (userAvatar) {
     userAvatar.textContent = username.charAt(0).toUpperCase();
 }
 
-// API helper
+// ==========================================
+// API HELPER
+// ==========================================
+
 async function apiFetch(endpoint) {
     const response = await fetch(`${API_URL}${endpoint}`, {
         method: "GET",
@@ -53,20 +63,20 @@ async function apiFetch(endpoint) {
     });
 
     if (!response.ok) {
-        throw new Error(`Request failed: ${response.status}`);
+        throw new Error(`API request failed: ${response.status}`);
     }
 
     return await response.json();
 }
 
-// Handle both normal and paginated API responses
+// Handle normal and paginated API responses
 function extractList(data) {
     if (Array.isArray(data)) return data;
     if (data && Array.isArray(data.results)) return data.results;
     return [];
 }
 
-// Escape dynamic content before inserting HTML
+// Escape dynamic content
 function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, character => ({
         "&": "&amp;",
@@ -90,17 +100,10 @@ function formatDate(dateValue) {
     return date.toLocaleDateString();
 }
 
-// Sidebar menu
-const menuToggle = document.getElementById("menuToggle");
-const sidebar = document.getElementById("sidebar");
+// ==========================================
+// LOGOUT
+// ==========================================
 
-if (menuToggle && sidebar) {
-    menuToggle.addEventListener("click", () => {
-        sidebar.classList.toggle("active");
-    });
-}
-
-// Logout
 const logoutButton = document.getElementById("logoutButton");
 
 if (logoutButton) {
@@ -114,79 +117,21 @@ if (logoutButton) {
     });
 }
 
-// Get the logged-in user's ID if it was not stored during login
-async function getCurrentUserId() {
-    const savedId = localStorage.getItem("user_id");
+// ==========================================
+// DISPLAY RECENT JOBS
+// ==========================================
 
-    if (savedId) {
-        return Number(savedId);
-    }
-
-    const user = await apiFetch("/api/accounts/me/");
-
-    localStorage.setItem("user_id", user.user_id);
-
-    return Number(user.user_id);
-}
-
-// Load company profile
-async function loadCompanyProfile() {
-    try {
-        const profile = await apiFetch("/api/accounts/profile/provider/");
-
-        const companyName = profile.company_name || "Your company";
-        const description = profile.company_description || "";
-
-        if (companyProfileTitle) {
-            companyProfileTitle.textContent = companyName;
-        }
-
-        if (companyProfileDescription) {
-            companyProfileDescription.textContent =
-                description || "Add a description to tell job seekers about your company.";
-        }
-
-        const isComplete = Boolean(
-            profile.company_name &&
-            profile.phone &&
-            profile.address
-        );
-
-        const banner = document.querySelector(".profile-banner");
-
-        if (banner) {
-            banner.classList.toggle("complete", isComplete);
-        }
-
-        if (!isComplete && companyProfileDescription) {
-            companyProfileDescription.textContent =
-                "Your company profile needs more information. Complete it to build trust with job seekers.";
-        }
-
-    } catch (error) {
-        console.error("Company profile error:", error);
-
-        if (companyProfileTitle) {
-            companyProfileTitle.textContent = "Complete your company profile";
-        }
-
-        if (companyProfileDescription) {
-            companyProfileDescription.textContent =
-                "Add your company information to get started.";
-        }
-    }
-}
-
-// Display recent job posts
 function displayRecentJobs(jobs) {
     if (!recentJobs) return;
 
-    if (jobs.length === 0) {
+    if (!jobs.length) {
         recentJobs.innerHTML = `
             <div class="empty-state">
                 <h3>No job posts yet</h3>
                 <p>Publish your first job to start receiving applications.</p>
-                <a href="post-job.html" class="dashboard-link">Post a Job</a>
+                <a href="post-job.html" class="primary-button">
+                    + Post a Job
+                </a>
             </div>
         `;
         return;
@@ -195,117 +140,159 @@ function displayRecentJobs(jobs) {
     recentJobs.innerHTML = jobs.slice(0, 5).map(job => `
         <div class="recent-job-item">
             <div class="recent-job-info">
-                <h4>${escapeHTML(job.title)}</h4>
+                <h3>${escapeHTML(job.title)}</h3>
+
                 <p>
-                    ${escapeHTML(job.location)}
-                    · ${escapeHTML(job.employment_type)}
+                    ${escapeHTML(job.company_name || "")}
+                    ${job.location ? " · " + escapeHTML(job.location) : ""}
                 </p>
+
+                <div class="recent-job-meta">
+                    <span>${escapeHTML(job.employment_type)}</span>
+                    <span>${escapeHTML(job.salary || "Salary not specified")}</span>
+                    <span>Deadline: ${formatDate(job.deadline)}</span>
+                    <span>${Number(job.total_applicants || 0)} Applicants</span>
+                </div>
             </div>
 
             <div>
-                <span class="status-badge ${job.is_active ? "active" : "inactive"}">
+                <span class="status-badge ${job.is_active ? "status-active" : "status-inactive"}">
                     ${job.is_active ? "Active" : "Inactive"}
                 </span>
             </div>
         </div>
-    `).join("") + `
-        <a href="my-jobs.html" class="dashboard-link">
-            View all job posts →
-        </a>
-    `;
+    `).join("");
 }
 
-// Display recent applicants
+// ==========================================
+// DISPLAY RECENT APPLICANTS
+// ==========================================
+
 function displayRecentApplicants(applicants) {
     if (!recentApplicants) return;
 
-    if (applicants.length === 0) {
+    if (!applicants.length) {
         recentApplicants.innerHTML = `
             <div class="empty-state compact">
                 <h3>No applicants yet</h3>
-                <p>Applications will appear here when candidates apply to your jobs.</p>
+                <p>New applications will appear here when candidates apply.</p>
             </div>
         `;
         return;
     }
 
-    recentApplicants.innerHTML = applicants.slice(0, 5).map(application => `
-        <div class="recent-applicant-item">
-            <div class="recent-applicant-info">
-                <h4>${escapeHTML(application.seeker_username)}</h4>
-                <p>
-                    Applied for ${escapeHTML(application.job_title)}
-                </p>
-                <small>${formatDate(application.applied_at)}</small>
-            </div>
+    recentApplicants.innerHTML = applicants.slice(0, 5).map(application => {
+        const applicantName =
+            application.applicant_name ||
+            application.seeker_username ||
+            "Applicant";
 
-            <span class="status-badge ${escapeHTML(application.status.toLowerCase())}">
-                ${escapeHTML(application.status)}
-            </span>
-        </div>
-    `).join("") + `
-        <a href="applicants.html" class="dashboard-link">
-            View all applicants →
-        </a>
-    `;
+        const initial = applicantName.charAt(0).toUpperCase();
+
+        const experience = application.experience_years !== null &&
+            application.experience_years !== undefined
+            ? `${application.experience_years} years experience`
+            : "Experience not specified";
+
+        const age = application.applicant_age !== null &&
+            application.applicant_age !== undefined
+            ? `${application.applicant_age} years old`
+            : "";
+
+        return `
+            <div class="recent-applicant-item">
+                <div class="applicant-avatar">
+                    ${escapeHTML(initial)}
+                </div>
+
+                <div class="recent-applicant-info">
+                    <h3>${escapeHTML(applicantName)}</h3>
+
+                    <p>
+                        ${escapeHTML(application.job_title || "Job")}
+                    </p>
+
+                    <p>
+                        ${escapeHTML(experience)}
+                        ${age ? " · " + escapeHTML(age) : ""}
+                    </p>
+                </div>
+            </div>
+        `;
+    }).join("");
 }
 
-// Load jobs and their applications
-async function loadDashboardJobs() {
+// ==========================================
+// LOAD DASHBOARD DATA
+// ==========================================
+
+async function loadDashboard() {
     try {
-        const currentUserId = await getCurrentUserId();
+        // Get jobs belonging to the logged-in provider.
+        const jobsResponse = await apiFetch("/api/jobs/");
+        const allJobs = extractList(jobsResponse);
 
-        const data = await apiFetch("/api/jobs/");
-        const allJobs = extractList(data);
+        // Get current user ID if necessary.
+        let userId = localStorage.getItem("user_id");
 
-        // Only show jobs posted by this provider
+        if (!userId) {
+            const currentUser = await apiFetch("/api/accounts/me/");
+            userId = currentUser.user_id;
+            localStorage.setItem("user_id", userId);
+        }
+
         const myJobs = allJobs.filter(job =>
-            Number(job.provider) === currentUserId
+            Number(job.provider) === Number(userId)
         );
 
-        const activeCount = myJobs.filter(job => job.is_active).length;
-        const inactiveCount = myJobs.length - activeCount;
+        // Load applicants for the provider's jobs.
+        const results = await Promise.all(
+            myJobs.map(async job => {
+                try {
+                    const response = await apiFetch(
+                        `/api/applications/job/${job.id}/`
+                    );
 
-        if (totalJobs) totalJobs.textContent = myJobs.length;
-        if (activeJobs) activeJobs.textContent = activeCount;
-        if (inactiveJobs) inactiveJobs.textContent = inactiveCount;
+                    return extractList(response);
+                } catch (error) {
+                    console.error(
+                        `Failed to load applicants for job ${job.id}:`,
+                        error
+                    );
 
-        displayRecentJobs(myJobs);
-
-        // Fetch applicants for each of this provider's jobs
-        const results = await Promise.allSettled(
-            myJobs.map(job =>
-                apiFetch(`/api/applications/job/${job.id}/`)
-            )
+                    return [];
+                }
+            })
         );
 
-        const applicants = [];
+        const applicants = results.flat();
 
-        results.forEach(result => {
-            if (result.status === "fulfilled") {
-                applicants.push(...extractList(result.value));
-            } else {
-                console.error("Could not load applicants:", result.reason);
-            }
-        });
-
-        // Sort newest applications first
         applicants.sort((a, b) =>
             new Date(b.applied_at) - new Date(a.applied_at)
         );
 
-        const shortlistedCount = applicants.filter(application =>
-            application.status === "SHORTLISTED"
+        // Calculate statistics.
+        const unreviewedCount = applicants.filter(application =>
+            application.status === "PENDING"
         ).length;
+
+        // Update statistics.
+        if (totalJobs) {
+            totalJobs.textContent = myJobs.length;
+        }
 
         if (totalApplicants) {
             totalApplicants.textContent = applicants.length;
         }
 
-        if (shortlistedCandidates) {
-            shortlistedCandidates.textContent = shortlistedCount;
+        if (unreviewedApplicants) {
+            unreviewedApplicants.textContent = unreviewedCount;
         }
 
+        // Display latest five jobs.
+        displayRecentJobs(myJobs);
+
+        // Display latest five applicants.
         displayRecentApplicants(applicants);
 
     } catch (error) {
@@ -313,28 +300,26 @@ async function loadDashboardJobs() {
 
         if (recentJobs) {
             recentJobs.innerHTML = `
-                <div class="dashboard-message error">
-                    Unable to load your job posts. Please refresh the page.
+                <div class="empty-state">
+                    <h3>Unable to load jobs</h3>
+                    <p>Please refresh the page and try again.</p>
                 </div>
             `;
         }
 
         if (recentApplicants) {
             recentApplicants.innerHTML = `
-                <div class="dashboard-message error">
-                    Unable to load applicants.
+                <div class="empty-state compact">
+                    <h3>Unable to load applicants</h3>
+                    <p>Please try again later.</p>
                 </div>
             `;
         }
     }
 }
 
-// Initialize dashboard
-async function initializeDashboard() {
-    await Promise.allSettled([
-        loadCompanyProfile(),
-        loadDashboardJobs()
-    ]);
-}
+// ==========================================
+// INITIALIZE DASHBOARD
+// ==========================================
 
-initializeDashboard();
+loadDashboard();
