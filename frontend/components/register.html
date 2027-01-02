@@ -756,6 +756,120 @@
     border-color: #dc3545 !important;
     box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.1) !important;
 }
+/* =========================================
+   SKILL SELECTION
+========================================= */
+
+.skill-results-section,
+.selected-skills-section {
+    margin-top: 20px;
+}
+
+.skill-results-section > label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: #263445;
+}
+
+.skill-results {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    padding: 15px;
+    min-height: 65px;
+    max-height: 220px;
+    overflow-y: auto;
+    border: 1px solid #dfe5ec;
+    border-radius: 9px;
+    background: #fafbfd;
+}
+
+.skill-option {
+    padding: 8px 13px;
+    border: 1px solid #d8e0ea;
+    border-radius: 20px;
+    background: #ffffff;
+    color: #344054;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.skill-option:hover {
+    background: #eef4ff;
+    border-color: #3975d7;
+    color: #245db5;
+}
+
+.selected-skills-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.selected-skills-heading strong {
+    color: #263445;
+}
+
+#selectedSkillCount {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.selected-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    min-height: 45px;
+    padding: 12px;
+    border: 1px solid #dfe5ec;
+    border-radius: 9px;
+    background: #ffffff;
+}
+
+.skill-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 11px;
+    border-radius: 20px;
+    background: #eaf2ff;
+    color: #245db5;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.skill-chip-remove {
+    border: none;
+    background: transparent;
+    color: #245db5;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.skill-chip-remove:hover {
+    color: #dc3545;
+}
+
+.skill-empty,
+.skill-placeholder {
+    color: #8993a2;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .skill-results {
+        max-height: 180px;
+    }
+
+    .skill-option {
+        font-size: 12px;
+    }
+}
     </style>
 </head>
 
@@ -999,44 +1113,31 @@
     <small class="name-error" id="lastNameError"></small>
 </div>
 
-            <div class="seeker-group">
-                <label for="district">Current District <span class="required">*</span></label>
-                <select id="district">
-                    <option value="">Select District</option>
-                    <option>Kathmandu</option>
-                    <option>Lalitpur</option>
-                    <option>Bhaktapur</option>
-                    <option>Kaski</option>
-                    <option>Chitwan</option>
-                    <option>Morang</option>
-                    <option>Jhapa</option>
-                    <option>Rupandehi</option>
-                    <option>Other</option>
-                </select>
-            </div>
+           
+<div class="seeker-group">
+    <label for="district">
+        Current District <span class="required">*</span>
+    </label>
+
+    <select id="district" required>
+        <option value="">Select District</option>
+    </select>
+</div>
+
+<div class="seeker-group">
+    <label for="municipality">
+        Current Municipality <span class="required">*</span>
+    </label>
+
+    <select id="municipality" required disabled>
+        <option value="">Select Municipality</option>
+    </select>
+</div>
+
 
             <div class="seeker-group">
-                <label for="municipality">Current Municipality <span class="required">*</span></label>
-                <select id="municipality">
-                    <option value="">Select Municipality</option>
-                    <optgroup label="Kathmandu District">
-                        <option>Kathmandu Metropolitan City</option>
-                        <option>Bhaktapur Municipality</option>
-                        <option>Lalitpur Metropolitan City</option>
-                    </optgroup>
-                </select>
-            </div>
-
-            <div class="seeker-group">
-                <label for="cityTole">City / Tole <span class="required">*</span></label>
-                <select id="cityTole">
-    <option value="">Select City / Tole</option>
-    <optgroup label="Kathmandu Metropolitan City">
-        <option>Thamel</option>
-        <option>New Road</option>
-        <option>Putalisadak</option>
-    </optgroup>
-</select>
+                <label for="cityTole"> Tole <span class="required">*</span></label>
+                <input type="text" id="cityTole" placeholder="enter the name of the area">
             </div>
 
             <div class="seeker-group half">
@@ -1144,7 +1245,7 @@
                 <label for="degree">Degree / Level <span class="required">*</span></label>
                 <select id="degree">
                     <option value="">Select Degree</option>
-                    <option value="SEE">SEE / SLC</option>
+                    <option value="SEE">SEE </option>
                     <option value="PLUS_TWO">Plus Two</option>
                     <option value="DIPLOMA">Diploma</option>
                     <option value="BACHELOR">Bachelor's</option>
@@ -1366,20 +1467,50 @@
             </div>
         </div>
 
-        <h3 class="form-heading">Add a Skill</h3>
+       <h3 class="form-heading">Select Your Skills</h3>
 
-        <div class="seeker-grid">
-            <div class="seeker-group full">
-                <label for="skillInput">Skill Name *</label>
-                <input type="text" id="skillInput"
-                       placeholder="e.g. Python, Communication, Excel">
-            </div>
+<div class="skill-selection-area">
+
+    <div class="seeker-grid">
+        <div class="seeker-group">
+            <label for="skillSearch">Search Skills</label>
+            <input
+                type="text"
+                id="skillSearch"
+                placeholder="Search skills..."
+                autocomplete="off"
+            >
         </div>
 
-        <button type="button" class="seeker-add-btn" id="addSkillButton">
-            + Add Skill
-        </button>
+        <div class="seeker-group">
+            <label for="skillCategory">Skill Category</label>
+            <select id="skillCategory">
+                <option value="">All Categories</option>
+            </select>
+        </div>
+    </div>
 
+    <div class="skill-results-section">
+        <label>Available Skills</label>
+        <div id="skillResults" class="skill-results">
+            <div class="skill-placeholder">
+                Loading skills...
+            </div>
+        </div>
+    </div>
+
+    <div class="selected-skills-section">
+        <div class="selected-skills-heading">
+            <strong>Selected Skills</strong>
+            <span id="selectedSkillCount">0 selected</span>
+        </div>
+
+        <div id="selectedSkills" class="selected-skills">
+            <span class="skill-empty">No skills selected yet.</span>
+        </div>
+    </div>
+
+</div>
         <hr style="margin: 30px 0;">
 
         <div class="saved-records">

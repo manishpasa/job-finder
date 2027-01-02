@@ -1,6 +1,6 @@
 
 from rest_framework import generics
-from rest_framework.permissions import IsAuthenticated
+from rest_framework.permissions import IsAuthenticated, AllowAny
 
 from .models import (
     CVProfile,
@@ -165,10 +165,9 @@ class CertificationDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
             cv_profile__user=self.request.user
         )
 # SKILL CATALOGUE
-
 class SkillCatalogueListAPIView(generics.ListAPIView):
     serializer_class = SkillCatalogueSerializer
-    permission_classes = [IsAuthenticated]
+    permission_classes = [AllowAny]
 
     def get_queryset(self):
         queryset = SkillCatalogue.objects.all().order_by("category", "name")

@@ -55,9 +55,15 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         // Logout.
         const logoutButton = document.getElementById("logoutButton");
-
+        
         if (logoutButton) {
-            logoutButton.addEventListener("click", () => {
+            logoutButton.addEventListener("click", function () {
+
+            const confirmLogout = confirm(
+                "Are you sure you want to log out?"
+            );
+
+            if (!confirmLogout) return;
                 localStorage.removeItem("token");
                 localStorage.removeItem("username");
                 localStorage.removeItem("role");
@@ -67,6 +73,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             });
         }
 
+        
     } catch (error) {
         console.error("Error loading provider sidebar:", error);
     }

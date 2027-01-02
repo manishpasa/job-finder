@@ -1,5 +1,5 @@
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "http://127.0.0.1:8001";
 
 // Registration data remains in memory until final submission.
 const registrationData = {
@@ -17,6 +17,106 @@ const signupContainer = document.querySelector(".signup-container");
 let editingEducationIndex = null;
 let editingExperienceIndex = null;
 let editingCertificationIndex = null;
+
+/* =========================================
+   NEPAL DISTRICT & MUNICIPALITY DROPDOWNS
+========================================= */
+
+async function initializeLocationDropdowns() {
+    const districtSelect = document.getElementById("district");
+    const municipalitySelect = document.getElementById("municipality");
+
+    if (!districtSelect || !municipalitySelect) return;
+
+    try {
+        const response = await fetch("../data/nepal-municipalities.json");
+
+        if (!response.ok) {
+            throw new Error("Could not load Nepal location data.");
+        }
+
+        const provinceData = await response.json();
+
+        // Collect all districts from every province.
+        const allDistricts = [];
+
+        Object.values(provinceData).forEach(province => {
+            province.districts.forEach(district => {
+                allDistricts.push(district);
+            });
+        });
+
+        // Sort districts alphabetically.
+        allDistricts.sort((a, b) =>
+            a.district_name_english.localeCompare(
+                b.district_name_english
+            )
+        );
+
+        // Populate district dropdown.
+        districtSelect.innerHTML = '<option value="">Select District</option>';
+
+        allDistricts.forEach(district => {
+            const option = document.createElement("option");
+
+            option.value = district.district_name_english;
+            option.textContent = district.district_name_english;
+
+            districtSelect.appendChild(option);
+        });
+
+        // Keep municipalities disabled initially.
+        municipalitySelect.innerHTML =
+            '<option value="">Select Municipality</option>';
+
+        municipalitySelect.disabled = true;
+
+        // Filter municipalities whenever district changes.
+        districtSelect.addEventListener("change", function () {
+            const selectedDistrict = this.value;
+
+            municipalitySelect.innerHTML =
+                '<option value="">Select Municipality</option>';
+
+            if (!selectedDistrict) {
+                municipalitySelect.disabled = true;
+                return;
+            }
+
+            const matchingDistrict = allDistricts.find(
+                district =>
+                    district.district_name_english === selectedDistrict
+            );
+
+            if (!matchingDistrict) {
+                municipalitySelect.disabled = true;
+                return;
+            }
+
+            matchingDistrict.municipalities.forEach(municipality => {
+                const option = document.createElement("option");
+
+                option.value = municipality.municipality_name_english;
+                option.textContent =
+                    `${municipality.municipality_name_english} (${municipality.type})`;
+
+                municipalitySelect.appendChild(option);
+            });
+
+            municipalitySelect.disabled = false;
+        });
+
+        console.log(
+            `Loaded ${allDistricts.length} districts successfully.`
+        );
+
+    } catch (error) {
+        console.error("Location dropdown error:", error);
+        notify("Unable to load district and municipality data. Please refresh the page.");
+    }
+}
+
+initializeLocationDropdowns();
 
 
 // ==========================================
@@ -563,54 +663,205 @@ element("addExperienceButton").addEventListener(
     addOrUpdateExperience
 );
 
-
-// ==========================================
+// =========================================
 // STEP 5A: SKILLS
-// ==========================================
+// =========================================
 
-function addSkill() {
-    const name = getValue("skillInput");
+let skillCatalogue = [];
 
-    if (!name) {
-        notify("Please enter a skill.");
-        return;
+// Load the shared skill catalogue.
+async function loadSkillCatalogue() {
+    try {
+        const response = await fetch(
+            `${API_URL}/api/cv/skill-catalogue/`
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to load skill catalogue.");
+        }
+
+        const data = await response.json();
+
+        skillCatalogue = Array.isArray(data)
+            ? data
+            : data.results || [];
+
+        renderSkillCategories();
+        renderSkillResults();
+
+    } catch (error) {
+        console.error("Skill catalogue error:", error);
+
+        document.getElementById("skillResults").innerHTML = `
+            <div class="skill-placeholder">
+                Unable to load skills. Please refresh the page.
+            </div>
+        `;
     }
+}
 
-    const alreadyExists = registrationData.skills.some(
-        skill => skill.name.toLowerCase() === name.toLowerCase()
+
+// Populate category dropdown.
+function renderSkillCategories() {
+    const select = document.getElementById("skillCategory");
+
+    const categories = [
+        ...new Set(
+            skillCatalogue
+                .map(skill => skill.category)
+                .filter(Boolean)
+        )
+    ].sort();
+
+    select.innerHTML = '<option value="">All Categories</option>';
+
+    categories.forEach(category => {
+        const option = document.createElement("option");
+        option.value = category;
+        option.textContent = category;
+        select.appendChild(option);
+    });
+}
+
+
+// Display available skills.
+function renderSkillResults() {
+    const container = document.getElementById("skillResults");
+
+    const search = document.getElementById("skillSearch")
+        .value.trim().toLowerCase();
+
+    const category = document.getElementById("skillCategory").value;
+
+    const selectedIds = registrationData.skills.map(skill =>
+        String(skill.catalogue_skill)
     );
 
-    if (alreadyExists) {
-        notify("This skill has already been added.");
+    const filtered = skillCatalogue.filter(skill => {
+        const matchesSearch =
+            skill.name.toLowerCase().includes(search);
+
+        const matchesCategory =
+            !category || skill.category === category;
+
+        const notSelected =
+            !selectedIds.includes(String(skill.id));
+
+        return matchesSearch && matchesCategory && notSelected;
+    }).slice(0, 30);
+
+    container.innerHTML = "";
+
+    if (!filtered.length) {
+        container.innerHTML = `
+            <div class="skill-placeholder">
+                No matching skills found.
+            </div>
+        `;
         return;
     }
 
-    registrationData.skills.push({ name });
+    filtered.forEach(skill => {
+        const button = document.createElement("button");
 
-    setValue("skillInput", "");
+        button.type = "button";
+        button.className = "skill-option";
+        button.textContent = skill.name;
+
+        button.addEventListener("click", () => {
+            addSkill(skill);
+        });
+
+        container.appendChild(button);
+    });
+}
+
+
+// Add selected skill.
+function addSkill(skill) {
+    const alreadySelected = registrationData.skills.some(item =>
+        String(item.catalogue_skill) === String(skill.id)
+    );
+
+    if (alreadySelected) return;
+
+    registrationData.skills.push({
+        name: skill.name,
+        catalogue_skill: skill.id,
+        proficiency: ""
+    });
+
     renderSkills();
 }
 
-function renderSkills() {
-    renderRecords(
-        "skillsList",
-        registrationData.skills,
-        record => [record.name],
-        index => {
-            setValue("skillInput", registrationData.skills[index].name);
-            registrationData.skills.splice(index, 1);
-            renderSkills();
-        },
-        index => {
-            registrationData.skills.splice(index, 1);
-            renderSkills();
-        }
+
+// Remove selected skill.
+function removeSkill(skillId) {
+    registrationData.skills = registrationData.skills.filter(skill =>
+        String(skill.catalogue_skill) !== String(skillId)
     );
+
+    renderSkills();
 }
 
-element("addSkillButton").addEventListener("click", addSkill);
+
+// Display selected skills.
+function renderSkills() {
+    const container = document.getElementById("selectedSkills");
+    const count = document.getElementById("selectedSkillCount");
+
+    count.textContent = `${registrationData.skills.length} selected`;
+
+    container.innerHTML = "";
+
+    if (!registrationData.skills.length) {
+        container.innerHTML = `
+            <span class="skill-empty">No skills selected yet.</span>
+        `;
+    } else {
+        registrationData.skills.forEach(skill => {
+            const chip = document.createElement("span");
+            chip.className = "skill-chip";
+
+            const name = document.createElement("span");
+            name.textContent = skill.name;
+
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.className = "skill-chip-remove";
+            remove.textContent = "×";
+            remove.setAttribute(
+                "aria-label",
+                `Remove ${skill.name}`
+            );
+
+            remove.addEventListener("click", () => {
+                removeSkill(skill.catalogue_skill);
+            });
+
+            chip.append(name, remove);
+            container.appendChild(chip);
+        });
+    }
+
+    renderSkillResults();
+}
 
 
+// Search and category filters.
+element("skillSearch").addEventListener(
+    "input",
+    renderSkillResults
+);
+
+element("skillCategory").addEventListener(
+    "change",
+    renderSkillResults
+);
+
+
+// Load catalogue when registration page initializes.
+loadSkillCatalogue();
 // ==========================================
 // STEP 5B: CERTIFICATIONS
 // ==========================================

@@ -1,5 +1,5 @@
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "http://127.0.0.1:8001";
 
 // Login form submission
 document.getElementById("loginForm").addEventListener("submit", login);
@@ -119,10 +119,4 @@ document.getElementById("togglePassword").addEventListener("click", function () 
 });
 
 
-// Forgot password placeholder
-document.getElementById("forgotPassword").addEventListener("click", function (event) {
 
-    event.preventDefault();
-    alert("Password recovery will be available soon.");
-
-});

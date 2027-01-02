@@ -26,10 +26,21 @@
                 <strong>My Profile</strong>
             </div>
 
-            <div class="topbar-user">
-                <span id="topUsername"></span>
-                <div class="user-avatar" id="userAvatar"></div>
-            </div>
+            <div class="topbar-right">
+
+
+                    <div class="user-menu">
+                        <div class="avatar" id="userAvatar">U</div>
+                        <a href="profile.html" class="profile-link">
+                        <div class="user-details">
+                            <strong id="topUsername">Job Seeker</strong>
+                            <span>Job Seeker</span>
+                        </div></a>
+
+                    </div>
+
+                </div>
+
         </header>
 
         <div class="dashboard-body">
@@ -160,23 +171,44 @@
                     </div>
 
                     <div class="profile-display-field">
-                        <span>District</span>
-                        <strong data-display="district">—</strong>
-                        <input data-field="district" type="text" maxlength="100" hidden>
-                    </div>
+    <span>District</span>
+    <strong data-display="district">—</strong>
 
-                    <div class="profile-display-field">
-                        <span>Municipality</span>
-                        <strong data-display="municipality">—</strong>
-                        <input data-field="municipality" type="text" maxlength="150" hidden>
-                    </div>
+    <select
+        id="district"
+        data-field="district"
+        hidden
+    >
+        <option value="">Select District</option>
+    </select>
+</div>
 
-                    <div class="profile-display-field">
-                        <span>City / Tole</span>
-                        <strong data-display="city_tole">—</strong>
-                        <input data-field="city_tole" type="text" maxlength="150" hidden>
-                    </div>
+<div class="profile-display-field">
+    <span>Municipality</span>
+    <strong data-display="municipality">—</strong>
 
+    <select
+        id="municipality"
+        data-field="municipality"
+        hidden
+        disabled
+    >
+        <option value="">Select Municipality</option>
+    </select>
+</div>
+
+<div class="profile-display-field">
+    <span>Tole</span>
+    <strong data-display="city_tole">—</strong>
+
+    <input
+        data-field="city_tole"
+        type="text"
+        maxlength="150"
+        placeholder="Enter your tole or area"
+        hidden
+    >
+</div>
                     <div class="profile-display-field full-width">
                         <span>Full Address</span>
                         <strong data-display="address">—</strong>

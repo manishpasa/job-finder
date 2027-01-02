@@ -1,4 +1,3 @@
-
 from django.urls import path
 
 from .views import (
@@ -7,6 +6,8 @@ from .views import (
     CurrentUserAPIView,
     JobSeekerProfileAPIView,
     JobProviderProfileAPIView,
+    PasswordResetRequestAPIView,
+    PasswordResetConfirmAPIView,
 )
 
 urlpatterns = [
@@ -23,5 +24,17 @@ urlpatterns = [
         "profile/provider/",
         JobProviderProfileAPIView.as_view(),
         name="provider-profile",
+    ),
+
+    # Password reset
+    path(
+        "password-reset/",
+        PasswordResetRequestAPIView.as_view(),
+        name="password-reset",
+    ),
+    path(
+        "password-reset/confirm/",
+        PasswordResetConfirmAPIView.as_view(),
+        name="password-reset-confirm",
     ),
 ]

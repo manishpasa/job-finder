@@ -1,5 +1,5 @@
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "http://127.0.0.1:8001";
 
 const token = localStorage.getItem("token");
 const username = localStorage.getItem("username");
@@ -512,24 +512,13 @@ function renderCertificationPreview() {
 
             ${cvData.certifications.map(item => `
                 <div class="cv-document-item">
-                    <h4>${escapeHTML(item.name)}</h4>
-                    <p>${escapeHTML(item.issuing_organization)}</p>
-                    ${item.issue_date
-                        ? `<p>Issued: ${formatDate(item.issue_date)}</p>`
-                        : ""}
-                    ${item.credential_id
-                        ? `<p>Credential ID: ${escapeHTML(item.credential_id)}</p>`
-                        : ""}
-                    ${item.credential_url
-                        ? `<p><a href="${escapeHTML(item.credential_url)}">${escapeHTML(item.credential_url)}</a></p>`
-                        : ""}
+                    <h4>${escapeHTML(item.name || "")}</h4>
+                    <p>${escapeHTML(item.issuing_organization || "")}</p>
                 </div>
             `).join("")}
         </section>
     `;
 }
-
-
 // =========================================
 // PDF DOWNLOAD
 // =========================================

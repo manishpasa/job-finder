@@ -1,4 +1,4 @@
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "http://127.0.0.1:8001";
 
 const token = localStorage.getItem("token");
 const username = localStorage.getItem("username");
@@ -20,7 +20,7 @@ let records = {
 let skillCatalogue = [];
 let recordModalType = null;
 let editingRecordId = null;
-
+let allDistricts = [];
 const profileFields = [
     "first_name",
     "middle_name",
@@ -77,18 +77,22 @@ const recordConfig = {
     },
 
     certifications: {
-        endpoint: "/api/cv/certifications/",
-        container: "certificationRecords",
-        title: "Certification",
-        fields: [
-            { name: "name", label: "Certification Name", required: true },
-            { name: "issuing_organization", label: "Issuing Organization", required: true },
-            { name: "issue_date", label: "Issue Date", type: "date" },
-            { name: "expiry_date", label: "Expiry Date", type: "date" },
-            { name: "credential_id", label: "Credential ID" },
-            { name: "credential_url", label: "Credential URL", type: "url", full: true }
-        ]
-    }
+    endpoint: "/api/cv/certifications/",
+    container: "certificationRecords",
+    title: "Certification",
+    fields: [
+        {
+            name: "name",
+            label: "Certification Name",
+            required: true
+        },
+        {
+            name: "issuing_organization",
+            label: "Issuing Organization",
+            required: true
+        }
+    ]
+}
 };
 
 document.addEventListener("DOMContentLoaded", initializeProfile);
@@ -156,8 +160,8 @@ async function initializeProfile() {
         "change",
         renderSkillResults
     );
-
-    await loadProfile();
+await initializeLocationDropdowns();
+await loadProfile();
 }
 
 
@@ -201,7 +205,121 @@ function getArray(data) {
     if (Array.isArray(data.results)) return data.results;
     return [];
 }
+// =========================================
+// NEPAL DISTRICT & MUNICIPALITY DROPDOWNS
+// =========================================
 
+async function initializeLocationDropdowns() {
+    const districtSelect = document.getElementById("district");
+    const municipalitySelect = document.getElementById("municipality");
+
+    if (!districtSelect || !municipalitySelect) return;
+
+    try {
+        const response = await fetch(
+            "../../data/nepal-municipalities.json"
+        );
+
+        if (!response.ok) {
+            throw new Error("Could not load Nepal location data.");
+        }
+
+        const provinceData = await response.json();
+
+        allDistricts = [];
+
+        Object.values(provinceData).forEach(province => {
+            province.districts.forEach(district => {
+                allDistricts.push(district);
+            });
+        });
+
+        allDistricts.sort((a, b) =>
+            a.district_name_english.localeCompare(
+                b.district_name_english
+            )
+        );
+
+        districtSelect.innerHTML =
+            '<option value="">Select District</option>';
+
+        allDistricts.forEach(district => {
+            const option = document.createElement("option");
+
+            option.value = district.district_name_english;
+            option.textContent = district.district_name_english;
+
+            districtSelect.appendChild(option);
+        });
+
+        municipalitySelect.innerHTML =
+            '<option value="">Select Municipality</option>';
+
+        municipalitySelect.disabled = true;
+
+        districtSelect.addEventListener("change", function () {
+            updateMunicipalityOptions(this.value);
+        });
+
+        console.log(
+            `Loaded ${allDistricts.length} districts successfully.`
+        );
+
+    } catch (error) {
+        console.error("Location dropdown error:", error);
+        showMessage(
+            "Unable to load district and municipality data. Please refresh.",
+            "error"
+        );
+    }
+}
+
+
+// =========================================
+// UPDATE MUNICIPALITIES
+// =========================================
+
+function updateMunicipalityOptions(
+    selectedDistrict,
+    selectedMunicipality = ""
+) {
+    const municipalitySelect =
+        document.getElementById("municipality");
+
+    if (!municipalitySelect) return;
+
+    municipalitySelect.innerHTML =
+        '<option value="">Select Municipality</option>';
+
+    if (!selectedDistrict) {
+        municipalitySelect.disabled = true;
+        return;
+    }
+
+    const matchingDistrict = allDistricts.find(
+        district =>
+            district.district_name_english === selectedDistrict
+    );
+
+    if (!matchingDistrict) {
+        municipalitySelect.disabled = true;
+        return;
+    }
+
+    matchingDistrict.municipalities.forEach(municipality => {
+        const option = document.createElement("option");
+
+        option.value = municipality.municipality_name_english;
+        option.textContent =
+            `${municipality.municipality_name_english} (${municipality.type})`;
+
+        municipalitySelect.appendChild(option);
+    });
+
+    municipalitySelect.disabled = false;
+
+    municipalitySelect.value = selectedMunicipality;
+}
 
 // =========================================
 // LOAD PROFILE
@@ -236,7 +354,17 @@ async function loadProfile() {
             account.email || "—";
 
         profileData = normalizeProfile(profile);
+        // Restore the saved district and its municipality options
+const districtSelect = document.getElementById("district");
 
+if (districtSelect) {
+    districtSelect.value = profileData.district || "";
+
+    updateMunicipalityOptions(
+        profileData.district || "",
+        profileData.municipality || ""
+    );
+}
         skillCatalogue = getArray(catalogue);
 
         records = {
@@ -933,7 +1061,6 @@ function renderSkills() {
 // =========================================
 // CERTIFICATIONS
 // =========================================
-
 function renderCertifications() {
     const container = document.getElementById("certificationRecords");
     container.innerHTML = "";
@@ -951,8 +1078,6 @@ function renderCertifications() {
                 <div class="profile-record-info">
                     <h3></h3>
                     <p></p>
-                    <small></small>
-                    <p class="profile-record-description"></p>
                 </div>
             </div>
         `;
@@ -962,19 +1087,6 @@ function renderCertifications() {
 
         element.querySelector("p").textContent =
             record.issuing_organization || "";
-
-        element.querySelector("small").textContent =
-            [
-                record.issue_date,
-                record.expiry_date
-                    ? `Expires: ${record.expiry_date}`
-                    : ""
-            ].filter(Boolean).join(" · ");
-
-        element.querySelector(".profile-record-description").textContent =
-            record.credential_id
-                ? `Credential ID: ${record.credential_id}`
-                : "";
 
         const main = element.querySelector(".profile-record-main");
         const actions = recordActions("certifications", record.id);
